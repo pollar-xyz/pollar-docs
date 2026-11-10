@@ -398,7 +398,7 @@ const unsubscribe = pollar.onTransactionStateChange((state) => {
 | `signing-submitting`          | Custodial atomic sign+submit (server swallows the boundary).        |
 | `building-signing-submitting` | Custodial atomic build+sign+submit (`runTx` / `buildAndSignAndSubmitTx`). |
 | `awaiting_cosign`             | A Turnkey wallet: the request (`request: CosignRequest`) waits for this device's vote. Once the user confirmed the signature, the SDK verifies and proposes it; under `cosignManual` your app does. |
-| `submitted`                   | Accepted by the network; awaiting ledger confirmation. `hash` is set.   |
+| `submitted`                   | Accepted by the network; awaiting ledger confirmation. `hash` is set. `slow: true` once it is past the confirmation window (about 40 seconds) and read on in the background. |
 | `success`                     | Transaction confirmed. `hash` is available.                         |
 | `error`                       | Transaction failed. Carries `phase`, and optionally `code` / `message` / `details`. |
 
@@ -801,6 +801,8 @@ Lower-level building blocks are also available: `signTx(unsignedXdr, { skipSpons
 (a managed wallet signs server-side, an external wallet in its adapter; only passkey
 smart wallets cannot use it), `submitTx(signedXdr)`, `getTxStatus(hash)`,
 `createAccount()`, and `resetTransactionState()`.
+
+A `pending` outcome means the transaction had no ledger confirmation within about 40 seconds. The SDK keeps reading it in the background (5s, 5s, 10s, 15s, then every 30s) and the `TransactionState` moves to `success` or `error` on its own, so `onTransactionStateChange` tells you how it ended without polling. Past ten minutes it can no longer land and ends as `error` with `code: 'TX_NOT_CONFIRMED'`. Reading stops at logout, at `destroy()`, and once another transaction starts.
 
 `getTxStatus(hash)` resolves to `{ hash, status: 'PENDING' | 'SUCCESS' | 'FAILED', resultCode?, operationCodes?, message?, ledger? }`. A Stellar transaction that failed on its operations lists each operation's result code in `operationCodes` (for example `paymentNoDestination`), and a failed transaction's state and outcome carry the matching `code` (`TX_DESTINATION_NOT_FOUND`). `transactionErrorMessage(code, details)` turns it into text for the user.
 

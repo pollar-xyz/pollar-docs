@@ -214,6 +214,7 @@ SDK only. Every signing call passes the app's confirmation policy first (see [Si
 | `SDK_STELLAR_SERVER_CANNOT_SIGN` (422) | A SEP-10 or SEP-53 proof asked of a wallet whose key Pollar does not hold; `signer` says which kind | A co-signed (`cosign`) or contract wallet cannot sign this proof; an external one (`client`) signs it in its own wallet |
 | `TX_SUBMIT_FAILED` (422)   | The network rejected the transaction                    | Inspect `resultCode` on the outcome                 |
 | `TX_SUBMIT_UNCONFIRMED` (504) | The network did not answer in time; nothing rejected the transaction | Check its status before retrying     |
+| `TX_NOT_CONFIRMED` (SDK)   | A submitted transaction was still not in a ledger ten minutes later, past its validity window: it can no longer land, and nothing moved | Build and send it again |
 | `TX_BAD_SEQUENCE` (409)    | Sequence number race                                    | Safe to retry                                       |
 | `TX_IDEMPOTENCY_CONFLICT` (409) | A conflicting submission is already in flight      | Wait and check transaction status                   |
 | `TX_FEE_LIMIT_EXCEEDED` (422) | The fee is above the app's limit                     | Check the app's transaction policy                  |
