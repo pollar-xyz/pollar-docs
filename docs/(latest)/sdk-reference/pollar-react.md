@@ -54,7 +54,7 @@ Every other `PollarClientConfig` option (`walletAdapters`, `cosignManual`, `reco
 
 ### Signature confirmation
 
-By default every signing call waits for the user: the provider shows the transaction in `<ConfirmModal>` and signs only when the user confirms, whatever the wallet's custody.
+By default every signing call waits for the user and signs only when the user confirms, whatever the wallet's custody. A signature started from a Pollar modal that already shows its transaction (send, swap, earn, bridge, ramp, card funding, assets and the transaction modal) is confirmed inside that modal: a Confirm button under its review, with the reason and "Cancel this action" in its details. Any other signing call opens `<ConfirmModal>`.
 
 The app's policy is set in the dashboard, under **Wallets > Settings > Signature confirmation** ([guide](https://docs.pollar.xyz/docs/operator-guide/wallets/settings)): always ask, ask once and then sign for a window (5 minutes and 50 USD by default), or never ask. With `confirmation` unset the SDK follows the dashboard. When you set it, the stricter of the two applies: `'auto'` in code skips the prompt only if the dashboard says never ask too.
 
@@ -180,7 +180,7 @@ These fields matter for an app whose wallets live in Turnkey (co-signed or self-
 | `cosign`                  | `CosignState`                     | `{ pending, lastResolved? }`: requests waiting for this device's vote.      |
 | `openCosignModal`         | `() => void`                      | Opens the approval prompt. It opens by itself when a request arrives.       |
 | `setCosignNextStep`       | `(next: string \| null) => void`  | Names the approval a flow asks for next (a ramp's swap after its approve): the prompt stays open after a sent transaction and shows the next request when it arrives, instead of closing. |
-| `confirmations`           | `PendingConfirmation[]`           | Signing calls waiting for the user; the provider shows the first one in `<ConfirmModal>`. |
+| `confirmations`           | `PendingConfirmation[]`           | Signing calls waiting for the user. The provider shows the first one in `<ConfirmModal>`, unless a Pollar modal that shows the transaction answers it in its own view. |
 | `recovery`                | `RecoveryState \| null`           | The recovery state of the user's Turnkey wallet: whether it has a way back in without this device, and the methods it has. `null` until read, or for a session without a Turnkey wallet. |
 | `recoveryLocked`          | `boolean`                         | `true` while the wallet has no recovery method. It signs nothing but its own setup and on-ramps until it has one; the wallet menu shows the lock and the receive modal hides the address. |
 | `refreshRecovery`         | `() => void`                      | Reads the recovery state again (after a method changed elsewhere).          |
@@ -374,7 +374,7 @@ All Pollar modals are mounted inside `<PollarProvider>` and controlled programma
 | `openCosignModal()`              | Opens the co-sign approval prompt.      |
 | `openRecoveryModal()`            | Opens the wallet recovery modal.        |
 
-`<ConfirmModal>` and `<CustodyMigrationModal>` have no entry point: the provider opens them when a signature waits for the user and when the server asks for the move.
+`<ConfirmModal>` and `<CustodyMigrationModal>` have no entry point: the provider opens them when a signature waits for the user and when the server asks for the move. `<ConfirmModal>` stays closed while a Pollar modal that signs answers the confirmation in its own view.
 
 ### Modal options
 
@@ -404,7 +404,7 @@ openBridgeModal({ fromChain: 'POLYGON', toChain: 'STELLAR', amount: '25', onSucc
 
 ### Modals over the app's own modals
 
-Since 0.12.1 every Pollar modal renders into `document.body` through a portal, outside the app's tree, and its overlay (`.pollar-overlay`) carries `data-react-aria-top-layer`. A signature started from inside one of the app's modals opens `<ConfirmModal>` above it, and the user can answer it. A font or a `--pollar-font-family` that an element of the app around `<PollarProvider>` passes down does not reach the modals; set it on `:root` or `.pollar-modal-card` (see [Theming](https://docs.pollar.xyz/docs/sdk-reference/theming)).
+Since 0.12.1 every Pollar modal renders into `document.body` through a portal, outside the app's tree, and its overlay (`.pollar-overlay`) carries `data-react-aria-top-layer`. A signature started from inside one of the app's modals opens `<ConfirmModal>` above it, and the user can answer it (a signature started from a Pollar modal is confirmed inside that modal instead). A font or a `--pollar-font-family` that an element of the app around `<PollarProvider>` passes down does not reach the modals; set it on `:root` or `.pollar-modal-card` (see [Theming](https://docs.pollar.xyz/docs/sdk-reference/theming)).
 
 **React Aria and HeroUI.** Nothing to do. While its modal is open, React Aria leaves elements marked `data-react-aria-top-layer` reachable, lets focus move into them, and does not close its modal on a press inside them.
 

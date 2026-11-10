@@ -203,7 +203,7 @@ const {
 
 Since 0.12.1 the ramp, send, receive, swap, earn, history, card and bridge entry points take the same options as in `@pollar/react`, with the same rules: a starting point the user can change, an option the app or wallet cannot use left out, data that loads late picked up when it arrives, and `onSuccess({ hash })` / `onFunded(funding)` called once. See [Modal options](https://docs.pollar.xyz/docs/sdk-reference/pollar-react#modal-options). A ramp order the widget keeps in `usePollar().ramp` wins over the ramp options: the widget opens on that order. On Solana the swap panel always quotes with the best venue ("auto") and has no **Max** button.
 
-`buildTx` opens the transaction modal and the user confirms from there. The other transaction methods work through core state without opening it; call `openTransactionModal()` when your flow needs that screen. Every signing call passes the app's [signature confirmation](https://docs.pollar.xyz/docs/sdk-reference/pollar-react#signature-confirmation) first; the provider renders the prompt.
+`buildTx` opens the transaction modal and the user confirms from there. The other transaction methods work through core state without opening it; call `openTransactionModal()` when your flow needs that screen. Every signing call passes the app's [signature confirmation](https://docs.pollar.xyz/docs/sdk-reference/pollar-react#signature-confirmation) first. The provider renders the prompt, except when the signature comes from the transaction modal, the send, swap and earn panels, or the bridge, ramp and card funding views: those ask for the yes under their own review, with no prompt over them.
 
 For a balance of another address, use `getClient().getWalletBalance(publicKey)`.
 
