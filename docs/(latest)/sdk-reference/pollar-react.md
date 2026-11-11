@@ -748,6 +748,8 @@ import { RampWidget } from '@pollar/react';
 
 Signing a leg only runs on a user press; polling never signs. When the app registered no signer for a leg (`registerRampSigningHandler` in `@pollar/core`), the widget signs with the user's connected wallet after checking the payload: a Stellar XDR must run every operation as the connected account (`assertRampStellarSigner`), and a Solana transfer must be built from the connected Solana wallet (signed through `signSolanaTransaction`).
 
+An order that stops shows it in its title, names under the failed leg why it stopped, and says what the user can do. When only support can resolve it, the widget links to the contact in the client's `support` option and shows the order id with a copy button; without that option, only the order id. See [`PollarClient` options](https://docs.pollar.xyz/docs/sdk-reference/pollar-core).
+
 `RouteDisplay` renders one quote and `RejectedRouteDisplay` one rejected route, for an app that lists routes itself.
 
 ---
