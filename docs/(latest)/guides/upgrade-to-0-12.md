@@ -268,7 +268,7 @@ client.onWalletStateChange((provisioning) => {
 | `signRampAction(txId, snapshot)` | `signRampLeg(orderId, actionId)` |
 | quote `requiredFields` | `rampQuoteFields(quote)`, answered as `payee` |
 
-If you use `<RampWidget>` (or `openRampModal()`), there is nothing to change. **0.12.1** adds the `support` client option (`{ url, email }`): set it so a stopped order sends your users to your support with the order id; without it they see only the id. A custom `RampWidgetTemplate` takes the order and the quotes instead of the 0.11 transaction fields. See [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps).
+If you use `<RampWidget>` (or `openRampModal()`), there is nothing to change. **0.12.1** shows your support contact when an order stops on something only support can resolve. Set it in the dashboard (**Settings > General > Support contact**); left empty, your users see `support@pollar.xyz`. The `support` client option (`{ url, email }`) overrides it from code. A custom `RampWidgetTemplate` takes the order and the quotes instead of the 0.11 transaction fields. See [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps).
 
 ### Signature confirmation
 
