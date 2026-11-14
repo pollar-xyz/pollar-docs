@@ -194,7 +194,7 @@ unsubscribe();
 
 ### `pollar.getWallet()`
 
-The signed-in user's Stellar wallet as a `WalletInfo`, or `null` when there is no session or the user has no Stellar wallet (an app with [on-demand wallet creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation), or a user who signed in with a Solana wallet).
+The signed-in user's Stellar wallet as a `WalletInfo`, or `null` when there is no session or the user has no Stellar wallet (an app with [on-demand wallet creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation), or a user who signed in with a Solana wallet in an app whose wallets Pollar custodies). After a Solana wallet login in a Turnkey app it is the Turnkey wallet Pollar created on Stellar ([Users who sign in with their own wallet](https://docs.pollar.xyz/docs/core-concepts/wallet-creation#users-who-sign-in-with-their-own-wallet)).
 
 ```typescript
 const wallet = pollar.getWallet();
@@ -244,7 +244,7 @@ Throws a `PollarApiError`:
 | `code` | When |
 | ------ | ---- |
 | `SDK_WALLET_PROVISIONING_DISABLED` | The app's wallet creation is **Never** |
-| `SDK_WALLET_PROVISIONING_UNSUPPORTED` | The user signed in with their own wallet or a passkey |
+| `SDK_WALLET_PROVISIONING_UNSUPPORTED` | The user signed in with a passkey, or with their own wallet in an app whose wallets Pollar custodies |
 
 ---
 
@@ -615,7 +615,7 @@ The flow:
 
 ### `pollar.getRampRoutes(direction)`
 
-The fiat and asset pairs the app can ramp between in a direction (`'ONRAMP'` or `'OFFRAMP'`), each with the leg kinds of its shortest path. Nothing is quoted.
+The fiat and asset pairs the app can ramp between in a direction (`'ONRAMP'` or `'OFFRAMP'`), each with the leg kinds of its shortest path. Nothing is quoted. A pair on a chain where the user has no wallet and cannot get one is left out: a user who signed in with Phantom in an app whose wallets Pollar custodies sees no asset on Stellar.
 
 ```typescript
 const { routes } = await pollar.getRampRoutes('ONRAMP');
@@ -650,7 +650,7 @@ Each entry of `rejected` is a route that was planned and dropped, with its `legs
 | `rampWalletStep(rejection)` | The wallet step the route waits on (`create_wallet`, `set_up_wallet` on the chain in `failure.detail`, `migrate_custody`, `set_up_recovery`) with its button label, or `null`. Run it with `pollar.runRampWalletStep(step, custody?)` |
 | `rampTrustlineAsset(rejection)` | `{ code, issuer }` of the asset the Stellar wallet must trust for this route, or `null`. Add it with `setTrustline` and quote again |
 | `rampNoRouteText(rejected)` | When no route is left: the fix every rejected route shares, or a change of amount |
-| `rampResolutionText(failure)` | What the user can do about a failure's `resolutionAction` |
+| `rampResolutionText(failure)` | What the user can do about a failure's `resolutionAction`. `WALLET_MISSING` (`link_wallet`) carries the chain in `detail` and names it: "This route needs a Stellar wallet, which this account does not have. Choose another network." |
 
 With no route at all, `quoteRamp` throws a `PollarApiError` with code `SDK_RAMPS_NO_ROUTE`, and `body.rejected` holds the same list.
 

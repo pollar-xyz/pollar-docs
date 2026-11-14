@@ -80,7 +80,27 @@ An app whose wallet custody is set to let each user choose (a mode the dashboard
 ### Who cannot get one
 
 - **Never** mode: `createWallet()` fails with **403 `SDK_WALLET_PROVISIONING_DISABLED`**.
-- Users who signed in with their own wallet (Freighter, Albedo, a Solana wallet, etc.) or a passkey already hold their wallet: **409 `SDK_WALLET_PROVISIONING_UNSUPPORTED`**.
+- Users who signed in with a passkey hold a smart wallet: **409 `SDK_WALLET_PROVISIONING_UNSUPPORTED`**.
+- Users who signed in with their own wallet, in an app whose wallets Pollar custodies (not Turnkey): **409 `SDK_WALLET_PROVISIONING_UNSUPPORTED`**. Pollar holds no key beside a wallet the user brought.
+
+---
+
+## Users who sign in with their own wallet
+
+A user who signs in with a wallet they already hold (Freighter or Albedo on Stellar, Phantom or Solflare on Solana) keeps it on its chain. In an app whose wallet custody is Turnkey ([co-signed or self-custody](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets)), Pollar also gives them a Turnkey wallet on every other chain your app serves, as an email or Google login would:
+
+| Signed in with | App serves | The user ends up with |
+| -------------- | ---------- | --------------------- |
+| Phantom (Solana) | Stellar, Solana, Polygon | Their Phantom wallet on Solana, a Turnkey wallet on Stellar and on Polygon |
+| Freighter (Stellar) | Stellar, Solana, Polygon | Their Freighter wallet on Stellar, a Turnkey wallet on Solana and on Polygon |
+
+- **At login** creates them in the login. **On demand** creates them with `createWallet()`. An app that leaves the custody to each user creates them once the user picks it.
+- The Stellar account of a Turnkey wallet opens when the user approves its creation on their device, like any co-signed wallet's. A user whose Turnkey wallet already exists on another chain (for example, one a ramp created on Polygon) approves the new chain's account first.
+- `wallet` in the login keeps the wallet the user brought; the Turnkey wallets are in `wallets[]`. After a Phantom login, `getWallet()` returns the Turnkey wallet on Stellar.
+- Each chain signs with the wallet the user holds there: the connected wallet (Phantom, Freighter) only on its own chain, Pollar's co-signing on every other one. A Phantom user approves a Stellar payment on their device, never in Phantom.
+- If the Turnkey wallet cannot be created, the login still completes on the user's own wallet, and the next login tries again.
+
+This needs `@pollar/core`, `@pollar/react` or `@pollar/react-native` **0.12.1 or later**. An earlier SDK lists the Turnkey wallets but hands every Stellar signature to the connected wallet, which cannot sign it when that wallet is on another chain.
 
 ---
 

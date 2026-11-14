@@ -57,7 +57,7 @@ Who holds the key of the wallets created from now on. Wallets that already exist
 
 See [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) for how the votes work, how users set up recovery, and what the device checks before it signs.
 
-External wallets are not set here. To let users sign in with a wallet they already have (Freighter, Albedo, xBull, Lobstr, or a Solana wallet), register adapters on the SDK. See [Wallet Adapters](https://docs.pollar.xyz/docs/sdk-reference/wallet-adapters).
+External wallets are not set here. To let users sign in with a wallet they already have (Freighter, Albedo, xBull, Lobstr, or a Solana wallet), register adapters on the SDK. See [Wallet Adapters](https://docs.pollar.xyz/docs/sdk-reference/wallet-adapters). With a Turnkey mode, a user who signs in that way also gets a Turnkey wallet on every other chain the app serves; see [Users who sign in with their own wallet](https://docs.pollar.xyz/docs/core-concepts/wallet-creation#users-who-sign-in-with-their-own-wallet).
 
 ---
 

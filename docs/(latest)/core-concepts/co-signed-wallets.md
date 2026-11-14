@@ -55,6 +55,8 @@ A transaction built when the request opens would be stale by the time a user get
 
 The setting applies to wallets created from then on. A user whose wallets Pollar still custodies in an app that now uses Turnkey moves them from the device (see [Moving custodial wallets to Turnkey](#moving-custodial-wallets-to-turnkey)).
 
+A user who signs in with their own wallet (Freighter, Phantom) keeps it, and gets a Turnkey wallet on every other chain the app serves. See [Users who sign in with their own wallet](https://docs.pollar.xyz/docs/core-concepts/wallet-creation#users-who-sign-in-with-their-own-wallet).
+
 Turnkey wallets need `@pollar/core` **0.12.0 or later**: the device proposes each activity, and the SDK shows the approval prompt. On an app in a Turnkey mode, a login or `createWallet()` from an SDK that cannot send a device key answers **409 `SDK_UPGRADE_REQUIRED`** for users who have no wallet yet.
 
 ---

@@ -136,7 +136,7 @@ Apps on credits pay Pollar per use (see [Credits](https://docs.pollar.xyz/docs/c
 | `SDK_WALLET_NOT_READY` (409)       | The wallet's Stellar account is still being created         | Retry in a few seconds; `walletNotReadyReason()` gives the text to show |
 | `SDK_WALLET_REQUIRED` (409)        | The user has no wallet yet (app with on-demand or no wallet creation) | Call `createWallet()`, or hide the feature. See [Wallet Creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation) |
 | `SDK_WALLET_PROVISIONING_DISABLED` (403) | The app's wallet creation is set to Never           | Change it in the dashboard, or do not offer wallet features |
-| `SDK_WALLET_PROVISIONING_UNSUPPORTED` (409) | The user signed in with their own wallet or a passkey; there is no wallet to create | Use the wallet the user signed in with |
+| `SDK_WALLET_PROVISIONING_UNSUPPORTED` (409) | The user signed in with a passkey, or with their own wallet in an app whose wallets Pollar custodies; there is no wallet to create | Use the wallet the user signed in with, or switch the app's custody to Turnkey |
 | `SDK_USER_WALLET_MISMATCH` (409)   | The address does not belong to this user                     | Use the session's own wallet                                |
 
 ---
