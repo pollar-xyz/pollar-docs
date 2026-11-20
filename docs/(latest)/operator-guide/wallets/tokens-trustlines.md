@@ -30,6 +30,7 @@ Each enabled token also carries a **sponsor transfers** switch on the [Sponsored
 | **Balance** | Polygon and Solana: your app wallet's balance of the token |
 | **Added** / **Last modified** | When the token was added and last changed |
 | **Enabled** | Enabled or Disabled. A token marked **Used by ramps** shows as on and locked (see below) |
+| **Every wallet** | Stellar, enabled tokens only: whether every wallet gets the trustline on its own (see below) |
 
 ---
 
@@ -41,6 +42,16 @@ Click **Add token** and pick the chain:
 - **Solana and Polygon**: pick one of the **Recommended tokens** curated by the platform, or **Add a custom token** by its **Mint address** (Solana) or **Contract address** (Polygon). **Read from chain** fills in the symbol, name and decimals, or you type them. Then click **Enable token**.
 
 New accounts get the enabled tokens set up when they are created. On Stellar, existing accounts pick up an enable or disable on their next login, and each trustline operation consumes gas from the app wallet; on Solana and Polygon the token is visible immediately.
+
+---
+
+## Trustlines only on request
+
+On Stellar, an enabled token is set up on every wallet by default. Turn its **Every wallet** switch off to keep it enabled without that: no trustline is opened at account creation, login or resume, and a wallet gets it only when the user asks for it with `setTrustline`. That trustline is sponsored on the same terms as any other (see [Trustline sponsorship](https://docs.pollar.xyz/docs/operator-guide/wallets/sponsorship)), and the token still shows in the user's modals.
+
+On co-signed wallets, where each trustline is a request the user approves, this keeps the approval for the users who need the token. Wallets that already hold the trustline keep it.
+
+The same switch is the `set_asset_auto_trustline` tool in the MCP server.
 
 ---
 
