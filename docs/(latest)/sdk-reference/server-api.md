@@ -225,6 +225,7 @@ An order has `id`, `direction`, `state`, its `legs`, the `pendingAction`, the or
 | `legs[].status` | `PENDING`, `ACTIVE`, `AWAITING_ACTION` (the `pendingAction` is this leg's), `COMPLETED`, `HELD`, `FAILED`, `CANCELLED` |
 | `legs[].signingMode` | How the user's wallet signs on the leg: `EXTERNAL`, `APP_CUSTODY`, `COSIGNED`, `SELF_CUSTODY`, or `null` for a leg the user does not sign |
 | `legs[].fundsLocation` | Where the leg's funds are now: `{ chain, address, asset, amount }`, or `null` |
+| `legs[].paymentStatus` | The user's payment on a provider leg (the fiat of an onramp, the crypto sent on an offramp): `not_requested` (the provider has not asked for it yet), `requested`, `received`; `null` on a swap or bridge leg |
 | `failure` | `{ legIndex, code, retryable, resolutionOwner, resolutionAction, detail }`, on the leg and on the order |
 
 Each leg also carries its planned and actual amounts, `onchainTxHash`, and the chain `steps` of a swap or bridge leg.
