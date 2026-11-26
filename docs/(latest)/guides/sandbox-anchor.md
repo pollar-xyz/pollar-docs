@@ -89,8 +89,8 @@ two ways:
 1. **SEP-24 deposit (the on-ramp is the mint).** Run a deposit (see below), and in the hosted bank ticket press
    **"Simular transferencia recibida"**. The anchor's distribution account sends `amount_out` of the asset to the user
    account on-chain. This is the intended way to get funds, and it needs no real money. Each deposit is limited by the
-   per-operation range (about 1 to 10 USD: ARS 1450 to 14500, PEN 3.7 to 37, COP 4000 to 40000) and by the daily cap
-   per account (about 50 USD: ARS 72500, PEN 185, COP 200000).
+   per-operation range (about 1 to 5 USD: ARS 1450 to 7250, PEN 3.7 to 18.5, COP 4000 to 20000) and by the daily
+   deposit cap per account (about 20 USD: ARS 29000, PEN 74, COP 80000).
    Example: deposit `5000` ARS -> fee `145 + 1%` = `195.00` -> the account receives `4805.00` ARS.
 2. **Buy on the testnet DEX.** The sandbox keeps offers against XLM and USDC, so a friendbot-funded account can swap
    XLM (or testnet USDC) into ARS/PEN/COP with a path payment to itself:
@@ -282,10 +282,11 @@ Deposits apply the outcome when the transfer is marked received; withdrawals whe
 
 ## Limits
 
-- Per operation, about 1 to 10 USD: see `/info` (ARS 1450 to 14500, PEN 3.7 to 37, COP 4000 to 40000). Out of
-  range -> form error.
-- Daily cap per account and asset (UTC day, deposits + withdrawals combined), about 50 USD: ARS 72500,
-  PEN 185, COP 200000.
+- Deposits, about 1 to 5 USD per operation: ARS 1450 to 7250, PEN 3.7 to 18.5, COP 4000 to 20000.
+- Withdrawals, about 1 to 100 USD per operation: ARS 1450 to 145000, PEN 3.7 to 370, COP 4000 to 400000.
+- Live values are in `/info`. Out of range -> form error.
+- Daily deposit cap per account and asset (UTC day), about 20 USD: ARS 29000, PEN 74, COP 80000. Withdrawals do
+  not count.
 - Rate limits: per IP burst 120 then 2 req/s; per account burst 60 then 1 req/s. Over the limit -> `429` with
   `Retry-After`. Poll `/transaction` every 5 seconds or slower.
 
