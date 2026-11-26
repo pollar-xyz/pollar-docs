@@ -53,7 +53,7 @@ Legend: **Yes** = works today on that chain. **n/a** = the chain has no such con
 
 | Feature | Stellar | Solana | Polygon | Where |
 |---|:---:|:---:|:---:|---|
-| On/off-ramps | Yes (Abroad, Anclap SEP-24, Etherfuse) | Yes (through a Circle CCTP bridge leg) | Yes (Stereum; Uniswap V3 swap legs) | [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps) |
+| On/off-ramps | Yes (Abroad, Anclap SEP-24, Etherfuse) | Yes (through a Circle CCTP bridge leg; on Test mode, the Pollar Sandbox pays and collects devnet USDC directly) | Yes (Stereum; Uniswap V3 swap legs) | [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps) |
 | KYC and requirement steps | Yes | Yes | Yes | chain-agnostic |
 | Cards: holder, KYC, issue, reveal | Yes | Yes | Yes | chain-agnostic |
 | Cards: fund the card from the wallet | Yes (through a Circle CCTP bridge) | Yes (straight to the provider's Solana address) | No | [Cards guide](https://docs.pollar.xyz/docs/guides/cards-guide) |
@@ -83,7 +83,7 @@ A Solana-enabled app gets the whole wallet lifecycle without any Solana-specific
 - **Payments.** `sendPayment({ chain: 'SOLANA', destination, amount, mint? })` sends SOL or any SPL token. Amounts are integer base units (lamports, or the mint's smallest unit). When the token is marked **sponsor transfers**, the GAS wallet is the fee payer and the recipient's associated token account is created in the same transaction.
 - **History.** Every Solana transaction lands in the same history as Stellar ones, with its own reconcile job and explorer link; the dashboard's Monitoring shows the fee in lamports.
 - **Swap.** On a live app, `getSolanaSwapQuote` prices a swap on Jupiter and Titan and `swapSolana` runs the picked route; the swap modal offers Solana next to Stellar. A co-signed or self-custody wallet approves the swap on the device, an external wallet signs it in the connected wallet, and Pollar refuses any route whose simulation pays the user less than its minimum. Neither aggregator has devnet liquidity, so a Test mode app has no Solana swap.
-- **Ramps.** No ramp provider settles natively on Solana. A route reaches a Solana wallet by adding a Circle CCTP bridge leg to a provider that settles USDC on Stellar or Polygon, so the user receives USDC on Solana. See [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps).
+- **Ramps.** No ramp provider settles natively on Solana. A route reaches a Solana wallet by adding a Circle CCTP bridge leg to a provider that settles USDC on Stellar or Polygon, so the user receives USDC on Solana. See [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps). On Test mode there are no bridges: the Pollar Sandbox provider buys and sells Circle's devnet USDC on Solana against ARS, PEN, COP and USD with a simulated bank transfer, see [Testnet Sandbox Anchor](https://docs.pollar.xyz/docs/guides/sandbox-anchor#solana-devnet-ramps-pollar-test-mode).
 - **Networks.** A Test mode app uses **devnet**; a live app uses **mainnet-beta**. The cluster follows the app's environment, never a request parameter.
 
 Two Solana facts the client has to respect:

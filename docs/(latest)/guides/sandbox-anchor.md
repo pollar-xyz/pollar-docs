@@ -13,6 +13,35 @@ to build and test on-ramps (deposit) and off-ramps (withdrawal) end to end.
 - Not supported: SEP-6, SEP-12 as an API, SEP-31, SEP-38. `account_creation` and `claimable_balances` are off.
 - Source: https://github.com/pollar-xyz/pollar-sandbox-anchor (Apache-2.0). Anchor docs: https://sandbox-anchor.pollar.xyz/docs. OpenAPI: https://sandbox-anchor.pollar.xyz/openapi.yaml.
 
+## Solana devnet ramps (Pollar Test mode)
+
+The sandbox also buys and sells **Circle's devnet USDC on Solana** (mint `4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU`)
+against **ARS, PEN, COP and USD**, paid by a simulated bank transfer. It is how a Pollar app in Test mode with Solana
+gets on-ramps and off-ramps: testnet has no bridges, so the USDC is delivered and collected directly on devnet.
+
+In Pollar:
+
+1. In the dashboard, open the app's Ramps and turn on **Pollar Sandbox**.
+2. Use the ramps API of the SDK as usual. The routes are `fiat -> USDC` on Solana (on-ramp) and `USDC -> fiat` (off-ramp),
+   rail `BANK_TRANSFER`, with no KYC.
+3. **On-ramp:** the order returns a `bank_transfer` action whose `link` opens the sandbox ticket. Press **Simulate transfer**
+   and the USDC reaches the user's Solana wallet in a few seconds.
+4. **Off-ramp:** the order asks for an account holder and a bank account number (any digits; the payout is simulated).
+   The user's wallet sends the USDC with the order's memo, and the order completes when the sandbox sees it.
+
+| | ARS | PEN | COP | USD |
+| --- | --- | --- | --- | --- |
+| Per operation | 1450 to 14500 | 3.7 to 37 | 4000 to 40000 | 1 to 10 |
+| Fee (on-ramp / off-ramp) | 145 + 1% / 2% | 0.37 + 1% / 2% | 400 + 1% / 2% | 0.10 + 1% / 2% |
+| Daily cap per wallet | 72500 | 185 | 200000 | 50 |
+
+Rates: 1 USDC = 1450 ARS = 3.7 PEN = 4000 COP = 1 USD. Live values: `GET https://sandbox-anchor.pollar.xyz/api/ramp/v1/info`.
+
+Magic amounts also apply, on the amount the user pays: the fiat cents of an on-ramp and the USDC cents of an off-ramp
+(`.13` error, `.66` refunded, `.77` expired, `.11` too small, `.99` too large, `.55` no market). The sandbox's USDC comes
+from Circle's faucet, so it is limited: when it cannot pay an on-ramp, the quote is refused with `NO_LIQUIDITY`. Try a
+smaller amount or later; off-ramps keep working and refill it.
+
 ## Addresses
 
 | What | Value |
