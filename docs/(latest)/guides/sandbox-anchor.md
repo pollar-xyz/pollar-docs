@@ -31,9 +31,11 @@ In Pollar:
 
 | | ARS | PEN | COP | USD |
 | --- | --- | --- | --- | --- |
-| Per operation | 1450 to 14500 | 3.7 to 37 | 4000 to 40000 | 1 to 10 |
-| Fee (on-ramp / off-ramp) | 145 + 1% / 2% | 0.37 + 1% / 2% | 400 + 1% / 2% | 0.10 + 1% / 2% |
-| Daily cap per wallet | 72500 | 185 | 200000 | 50 |
+| Buy, per order | 1450 to 7250 | 3.7 to 18.5 | 4000 to 20000 | 1 to 5 |
+| Sell, per order | 1450 to 145000 | 3.7 to 370 | 4000 to 400000 | 1 to 100 |
+| Fee (buy / sell) | 145 + 1% / 2% | 0.37 + 1% / 2% | 400 + 1% / 2% | 0.10 + 1% / 2% |
+
+A wallet can buy up to **20 USDC a day**, across all four currencies. Sales do not count toward it.
 
 Rates: 1 USDC = 1450 ARS = 3.7 PEN = 4000 COP = 1 USD. Live values: `GET https://sandbox-anchor.pollar.xyz/api/ramp/v1/info`.
 
