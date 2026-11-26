@@ -676,7 +676,7 @@ A payee the provider would refuse throws `VALIDATION_ERROR` with the reason in `
 
 `RampOrder` carries `id`, `direction`, `state` (`created`, `awaiting_payment`, `processing`, `settling_onchain`, `completed`, `failed`, `refunded`; the last three are final), `legs`, `pendingAction`, `failure` and `nextPollAfter` (when to read it again; `null` once it no longer moves).
 
-Each leg has its `kind`, `status`, planned and actual amounts, `onchainTxHash`, `fundsLocation` (where its funds sit while it waits), `etaSeconds`, `startedAt`, a `failure`, the `paymentStatus` of a provider leg (`not_requested`, `requested` or `received`: whether the provider has asked for the user's payment yet, and whether it arrived), and the `steps` of a swap or bridge leg (`approve`, `swap`, `burn`, `attestation`, `mint`, each `pending`, `awaiting_approval`, `confirming` or `done`).
+Each leg has its `kind`, `status`, planned and actual amounts, `onchainTxHash`, `fundsLocation` (where its funds sit while it waits), `etaSeconds`, `startedAt`, a `failure`, the `paymentStatus` of a provider leg (`not_requested`, `requested` or `received`: whether the provider has asked for the user's payment yet, and whether it arrived), `paymentReceivedAt` (when it arrived), the `paymentRequest` of an onramp leg (the QR or transfer details it asked for, kept after it is paid), and the `steps` of a swap or bridge leg (`approve`, `swap`, `burn`, `attestation`, `mint`, each `pending`, `awaiting_approval`, `confirming` or `done`).
 
 `pendingAction` is what the order waits on:
 
