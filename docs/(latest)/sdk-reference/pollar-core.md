@@ -818,6 +818,22 @@ Signs a serialized Solana transaction with the user's own connected Solana walle
 const signed = await pollar.signSolanaTransaction(unsignedBase64);
 ```
 
+### `pollar.callSolanaProgram({ instructions, lookupTables?, computeUnits? }, { idempotencyKey? })`
+
+Calls programs your app allowed in [Solana programs](https://docs.pollar.xyz/docs/operator-guide/wallets/program-policy) from the user's Solana wallet, whoever holds its key: Pollar signs and sends it for a managed wallet, the user approves it on the device for a co-signed or self-custody wallet, and an external wallet signs it in the wallet. The same call and the same `SubmitOutcome` in every case, and it drives the same `TransactionState` as `sendPayment`.
+
+Pass the instructions as Anchor or `@solana/web3.js` build them, or as plain objects (`programId`, `accounts`, `data` in base64). Pollar compiles the transaction: it sets the fee payer, the compute budget and the blockhash. The user must be a signer; every other account must be a PDA or a plain account.
+
+```typescript
+const ix = await program.methods.joinPact().accounts({ member: wallet, pact }).instruction();
+const outcome = await pollar.callSolanaProgram({ instructions: [ix] });
+if (outcome.status === 'success') console.log(outcome.hash);
+```
+
+A refused call ends as `error` with the reason in `code` (`SOLANA_PROGRAM_NOT_ALLOWED`, `SOLANA_PROGRAM_SPEND_EXCEEDED`...). Pass `idempotencyKey` to make a retry safe: a call that already went out answers its outcome again.
+
+`pollar.simulateSolanaProgramCall(params)` runs the same checks without signing: it resolves to the fee, who pays it, the programs called and `walletChanges`, what the wallet would give (negative) and get per mint in base units (`SOL` net of a fee it pays).
+
 ### `pollar.sendPayment(params)`
 
 One entry point for a payment on any chain. `SendPaymentParams` is a per-chain

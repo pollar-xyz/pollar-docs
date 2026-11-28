@@ -9,6 +9,7 @@
     "tokens-trustlines",
     "transaction-policy",
     "auth-policy",
+    "program-policy",
     "swap",
     "bridge",
     "earn",

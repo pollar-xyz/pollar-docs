@@ -279,6 +279,22 @@ Saving an allowlist row (dashboard or Server API) can also answer:
 
 ---
 
+## Solana program calls
+
+From `callSolanaProgram` and `simulateSolanaProgramCall` (`POST /v3/solana/program-calls`), and when saving a program in Wallets > Solana programs. See [Solana programs](https://docs.pollar.xyz/docs/operator-guide/wallets/program-policy).
+
+| Code | Description | Fix |
+| --- | --- | --- |
+| `SOLANA_PROGRAM_NO_POLICY` | No enabled Solana program for this app | Add one in Wallets > Solana programs |
+| `SOLANA_PROGRAM_NOT_ALLOWED` | An instruction calls a program that is not listed, or one that can never be (System, the token programs) | Add the program, or send transfers with `sendPayment` |
+| `SOLANA_PROGRAM_INSTRUCTION_NOT_ALLOWED` | The program is listed but the instruction is not | Add its name or discriminator |
+| `SOLANA_PROGRAM_CALL_INVALID` | A signer other than the user's wallet, or no instruction the wallet signs | Use PDAs; make the user a signer |
+| `SOLANA_PROGRAM_SPEND_EXCEEDED` | In simulation the call takes more than the spend limits, or changes the wallet's accounts | Raise the limit, or check the accounts passed |
+| `SOLANA_PROGRAM_CHANGED` | The program was redeployed since it was confirmed (live apps) | Review and confirm the new code |
+| `SOLANA_PROGRAM_INVALID` | Saving a program that is not executable in this app's environment, or that can never be listed | Check the program id and the app's environment |
+| `SOLANA_PROGRAM_WILDCARD_MAINNET` | Allowing every instruction on a live app | List each instruction |
+| `SOLANA_PROGRAM_POLICY_NOT_FOUND` | No such program policy in this app | Reload the list |
+
 ## Swaps
 
 | Code                          | Description                                    | Resolution                         |
