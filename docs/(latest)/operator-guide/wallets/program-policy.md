@@ -15,7 +15,7 @@ Pollar signs a program call **only** when every instruction in it calls a progra
 | Self-custody | The user's device | Whether your app pays |
 | External (Phantom, Solflare...) | The user, in the wallet | Whether your app pays |
 
-In the SDK it is one call, `pollar.callSolanaProgram()`, whatever the wallet: see [@pollar/core](https://docs.pollar.xyz/docs/sdk-reference/pollar-core).
+In the SDK it is one call, `pollar.solana.callProgram()`, whatever the wallet: see [@pollar/core](https://docs.pollar.xyz/docs/sdk-reference/pollar-core).
 
 ---
 

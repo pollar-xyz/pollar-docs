@@ -281,7 +281,7 @@ Saving an allowlist row (dashboard or Server API) can also answer:
 
 ## Solana program calls
 
-From `callSolanaProgram` and `simulateSolanaProgramCall` (`POST /v3/solana/program-calls`), and when saving a program in Wallets > Solana programs. See [Solana programs](https://docs.pollar.xyz/docs/operator-guide/wallets/program-policy).
+From `client.solana.callProgram` and `client.solana.simulateProgramCall` (`POST /v3/solana/program-calls`), and when saving a program in Wallets > Solana programs. See [Solana programs](https://docs.pollar.xyz/docs/operator-guide/wallets/program-policy).
 
 | Code | Description | Fix |
 | --- | --- | --- |
