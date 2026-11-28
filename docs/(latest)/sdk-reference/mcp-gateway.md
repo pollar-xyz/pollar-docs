@@ -166,6 +166,7 @@ Start with `whoami`: it returns the developer account behind the token and the a
 | `delete_soroban_auth_policy` | `policyId` | Delete a policy. **Asks first** | `applications:write` |
 | `update_soroban_auth_settings` | `maxLedgerWindow` | How many ledgers ahead a custodial auth-entry signature stays valid (1 to 300; default 120). **Asks first** | `applications:write` |
 | `list_solana_program_policies` | `id` | The Solana programs and instructions the app's wallets may call, their sponsorship and spend limits, the settings and today's spend | `applications:read` |
+| `get_solana_program_instructions` | `id`, `programId` | The instructions a program publishes in its Anchor IDL (name, discriminator, signers), to fill a policy | `applications:write` |
 | `create_solana_program_policy` | `program_id`, `instruction_names?`, `instructions?`, `label?`, `sponsored?`, `sponsor_rent?`, `max_rent_lamports?`, `spend_limits?`, `enabled?` | Allow calls to a program; replaces an existing policy for the program. **Asks first** | `applications:write` |
 | `update_solana_program_policy` | `policyId`, any field above | Change a program policy. **Asks first** | `applications:write` |
 | `confirm_solana_program_policy` | `policyId` | Pin the program's current code and let a policy held after a redeploy sign again. **Asks first** | `applications:write` |

@@ -2,7 +2,7 @@
 title: "Signing rules"
 ---
 
-**Dashboard > Wallets > Signing rules** · Chains: Stellar
+**Dashboard > Wallets > Signing rules > Stellar** · Chains: Stellar. Solana's program calls are the other tab: [Solana programs](https://docs.pollar.xyz/docs/operator-guide/wallets/program-policy).
 
 Controls which Soroban contracts and functions a custodial wallet may **authorize**. This is the signing allowlist for `SorobanAuthorizationEntry`: the authorization a user signs when your own contract is the transaction source and only needs the user's consent, not a full signed envelope.
 

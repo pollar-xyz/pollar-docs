@@ -409,6 +409,13 @@ The app's sponsorship and signing policies, the same settings as **Dashboard > W
 | `PATCH /v3/treasury/soroban-auth/policies/{policyId}` | Updates `functions`, `label` or `enabled` |
 | `DELETE /v3/treasury/soroban-auth/policies/{policyId}` | Deletes a policy |
 | `PATCH /v3/treasury/soroban-auth/settings` | Sets `maxLedgerWindow`: how many ledgers ahead an auth-entry signature stays valid, 1 to 300 (`null` resets it to 120) |
+| `GET /v3/treasury/solana-program-policies` | The Solana programs and instructions the app's wallets may call, the program-call settings and today's sponsored spend |
+| `POST /v3/treasury/solana-program-policies` | Allows a program (replaces its policy if it has one): `program_id`, `instruction_names` (Anchor names, matched against the IDL it publishes) and/or `instructions` (hex discriminators), optional `label`, `sponsored`, `sponsor_rent`, `max_rent_lamports`, `spend_limits`, `enabled`. Pins the program's current deploy |
+| `PATCH /v3/treasury/solana-program-policies/{policyId}` | Updates any of those fields |
+| `POST /v3/treasury/solana-program-policies/{policyId}/confirm` | Pins the program's current code, so a policy held after a redeploy signs again |
+| `DELETE /v3/treasury/solana-program-policies/{policyId}` | Deletes a policy |
+| `PATCH /v3/treasury/solana-program-settings` | `sponsor_solana_program_external`, `solana_program_calls_per_user`, `solana_program_daily_lamports` |
+| `POST /v3/treasury/solana-program-instructions` | `{ programId }`: the instructions its Anchor IDL publishes (name, discriminator, signers); 404 when it publishes none |
 
 ---
 

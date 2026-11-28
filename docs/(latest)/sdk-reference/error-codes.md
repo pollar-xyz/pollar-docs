@@ -294,6 +294,7 @@ From `client.solana.callProgram` and `client.solana.simulateProgramCall` (`POST 
 | `SOLANA_PROGRAM_INVALID` | Saving a program that is not executable in this app's environment, or that can never be listed | Check the program id and the app's environment |
 | `SOLANA_PROGRAM_WILDCARD_MAINNET` | Allowing every instruction on a live app | List each instruction |
 | `SOLANA_PROGRAM_POLICY_NOT_FOUND` | No such program policy in this app | Reload the list |
+| `SOLANA_PROGRAM_IDL_NOT_FOUND` | Loading instructions for a program that publishes no Anchor IDL in this environment | Type the names or hex discriminators |
 
 ## Swaps
 

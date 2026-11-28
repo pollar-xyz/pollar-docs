@@ -2,7 +2,7 @@
 title: "Solana programs"
 ---
 
-**Dashboard > Wallets > Solana programs** · Chains: Solana
+**Dashboard > Wallets > Signing rules > Solana** · Chains: Solana
 
 Controls which Solana programs your users' wallets may call, and which of their instructions. When your app is built on its own Solana program (an Anchor app, for example), this is how a wallet from social or email login signs a call to it, with the fee paid by your app if you want.
 
@@ -40,7 +40,7 @@ Each row allows **one program** and the **instructions** your users may call on 
 | Field | What it is |
 | --- | --- |
 | **Program id** | The program's base58 address. It must be deployed and executable in this app's environment (devnet for Test mode, mainnet for live apps). |
-| **Instruction names** | For an Anchor program, the instruction names (`create_pact`, `join_pact`). Pollar turns each into its 8-byte discriminator. |
+| **Instruction names** | For an Anchor program, the instruction names (`create_pact`, `join_pact`). **Load instructions** reads them from the IDL the program publishes, with the accounts that sign each one, so you pick instead of typing. Pollar stores each one's 8-byte discriminator and shows it by name. |
 | **Discriminators** | For other programs, the leading bytes of the instruction data, in hex (1 to 8 bytes). |
 | **Spend limits** | The most a wallet may lose per call, per token: `SOL` or a mint, and an amount in base units. A token not listed may not leave the wallet at all. |
 | **Pay the network fee** | Your gas wallet (or your credits) pays the fee of calls to this program. |
@@ -61,7 +61,7 @@ On Test mode apps a row may allow every instruction of its program, for an integ
 
 ## When a program is redeployed
 
-When you add a program, Pollar records the slot of its current code. On a live app, if the program is redeployed later, its calls are refused with `SOLANA_PROGRAM_CHANGED` and the row shows **Confirm new code**. Review the new code, then confirm: Pollar records the new slot and the program signs again. On Test mode apps a redeploy is followed automatically, since programs there change often.
+When you add a program, Pollar records the slot of its current code. On a live app, if the program is redeployed later, its calls are refused with `SOLANA_PROGRAM_CHANGED` and the row shows **Confirm new code**. The Server API (`POST /v3/treasury/solana-program-policies/{policyId}/confirm`) and the MCP tool `confirm_solana_program_policy` do the same. Review the new code, then confirm: Pollar records the new slot and the program signs again. On Test mode apps a redeploy is followed automatically, since programs there change often.
 
 ---
 
