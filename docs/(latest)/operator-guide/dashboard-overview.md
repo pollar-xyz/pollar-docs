@@ -84,7 +84,7 @@ The per-app sidebar has two single pages and eight groups. Each page below lists
 | --- | --- | --- |
 | **API keys** | Create and delete publishable and secret keys, with names, expirations and native-client access | All |
 | **Websites** | Allowed origins (CORS) and redirect URIs so the SDK can call Pollar from your app | All |
-| **Webhooks** `upcoming` | Configure webhook URLs and view event logs | Stellar |
+| **Webhooks** | Configure endpoints, and follow each event and delivery | All |
 | **SDK versions** | Which `@pollar/core` builds your users run, and how many live sessions sit on each | All |
 
 ### Settings

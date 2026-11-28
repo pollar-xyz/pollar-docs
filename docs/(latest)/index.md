@@ -50,7 +50,7 @@ These pages document `@pollar/*` **0.12**, SDK API v3 and Server API v3. The ref
 | [Wallet Adapters](https://docs.pollar.xyz/docs/sdk-reference/wallet-adapters) | External wallet login (Stellar Wallets Kit, Solana Wallet Standard) |
 | [Pollar Server API](https://docs.pollar.xyz/docs/sdk-reference/server-api) | REST endpoints for backend use (v3)             |
 | [API Versions](https://docs.pollar.xyz/docs/sdk-reference/api-versions)    | Which API version each SDK uses, and the v1 retirement |
-| [Webhooks](https://docs.pollar.xyz/docs/sdk-reference/webhooks)            | Outbound event delivery (upcoming)              |
+| [Webhooks](https://docs.pollar.xyz/docs/sdk-reference/webhooks)            | Signed events to your backend (ramp orders)     |
 | [Error Codes](https://docs.pollar.xyz/docs/sdk-reference/error-codes)      | All error codes with causes and fixes           |
 | [MCP Gateway](https://docs.pollar.xyz/docs/sdk-reference/mcp-gateway)      | MCP / AI-agent access via Personal Access Tokens |
 
@@ -128,7 +128,7 @@ The sections below mirror the Dashboard sidebar: **Home, Features, Get started, 
 | ------ | ------ |
 | [API keys](https://docs.pollar.xyz/docs/operator-guide/developers/api-keys) | Generate and manage keys |
 | [Websites](https://docs.pollar.xyz/docs/operator-guide/developers/domains) | Allowed origins and redirect URIs |
-| [Webhooks](https://docs.pollar.xyz/docs/operator-guide/developers/webhooks) | Event delivery endpoints (upcoming) |
+| [Webhooks](https://docs.pollar.xyz/docs/operator-guide/developers/webhooks) | Endpoints, events and deliveries |
 | [SDK versions](https://docs.pollar.xyz/docs/operator-guide/developers/sdk-versions) | Which SDK builds your users run |
 
 **Settings**
