@@ -146,7 +146,6 @@ The sections below mirror the Dashboard sidebar: **Home, Features, Get started, 
 | ------ | ------ |
 | [Transactions](https://docs.pollar.xyz/docs/operator-guide/monitor/transactions) | On-chain transactions, per chain |
 | [Logs](https://docs.pollar.xyz/docs/operator-guide/monitor/logs) | Application logs, live or by date |
-| [Alerts](https://docs.pollar.xyz/docs/operator-guide/monitor/alerts) | Low-balance notifications (upcoming) |
 
 ---
 

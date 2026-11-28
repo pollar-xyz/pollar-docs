@@ -102,7 +102,6 @@ The per-app sidebar has two single pages and eight groups. Each page below lists
 | --- | --- | --- |
 | **Transactions** | Outgoing transactions of your app and its users, with their phase, fee and envelopes | Stellar, Solana, Polygon |
 | **Logs** | Application logs, live or by date range | All |
-| **Alerts** `upcoming` | Low-balance alerts via email or webhook | All |
 
 ---
 

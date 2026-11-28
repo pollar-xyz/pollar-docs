@@ -1,9 +1,8 @@
 {
   "title": "Monitoring",
-  "description": "Transactions, logs, and alerts for your app.",
+  "description": "Transactions and logs for your app.",
   "pages": [
     "transactions",
-    "logs",
-    "alerts"
+    "logs"
   ]
 }

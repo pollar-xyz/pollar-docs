@@ -80,4 +80,4 @@ On a Test mode app the GAS wallet lives on **devnet**; the balance modal in the 
 
 ## Low balances
 
-Watch the funding wallet's available XLM and the GAS wallets' balances. Low-balance alerts under [Alerts](https://docs.pollar.xyz/docs/operator-guide/monitor/alerts) are not available yet; on credits, the low-balance alert lives on the [Credits](https://docs.pollar.xyz/docs/operator-guide/settings/credits) page.
+Watch the funding wallet's available XLM and the GAS wallets' balances on this page. On credits, set the low-balance alert on the [Credits](https://docs.pollar.xyz/docs/operator-guide/settings/credits) page: Pollar emails you when the available credits drop below the amount you choose.
