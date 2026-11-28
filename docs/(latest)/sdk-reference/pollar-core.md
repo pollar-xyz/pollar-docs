@@ -830,6 +830,10 @@ const outcome = await pollar.solana.callProgram({ instructions: [ix] });
 if (outcome.status === 'success') console.log(outcome.hash);
 ```
 
+When your program takes a separate payer for the accounts it opens (an Anchor `fee_payer`), pass `new PublicKey(SOLANA_FEE_PAYER)` (exported by `@pollar/core`): Pollar puts the app's gas wallet there when the app pays that rent, and the user's wallet otherwise.
+
+With the `WINDOW` confirmation policy, the SDK simulates the call first: a call that takes nothing from the wallet counts as $0 inside the window; one that takes anything asks.
+
 A refused call ends as `error` with the reason in `code` (`SOLANA_PROGRAM_NOT_ALLOWED`, `SOLANA_PROGRAM_SPEND_EXCEEDED`...). Pass `idempotencyKey` to make a retry safe: a call that already went out answers its outcome again.
 
 `pollar.solana.simulateProgramCall(params)` runs the same checks without signing: it resolves to the fee, who pays it, the programs called and `walletChanges`, what the wallet would give (negative) and get per mint in base units (`SOL` net of a fee it pays).

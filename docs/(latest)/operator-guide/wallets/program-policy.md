@@ -51,7 +51,7 @@ A call is sponsored only when **every** program it calls is sponsored. Only the 
 
 ### Rent of the accounts a call opens
 
-An Anchor `init` makes the payer deposit rent for the new account. If your program makes the user the payer, the user's wallet pays it: up to 0.05 SOL per call is allowed for accounts the call opens. A new wallet from social or email login holds no SOL, so give it a starting balance in [Starting balance](https://docs.pollar.xyz/docs/operator-guide/wallets/account-funding). If your program takes a separate payer account, turn on **Also pay the rent** and pass your gas wallet as that payer.
+An Anchor `init` makes the payer deposit rent for the new account. If your program makes the user the payer, the user's wallet pays it: up to 0.05 SOL per call is allowed for accounts the call opens. A new wallet from social or email login holds no SOL, so give it a starting balance in [Starting balance](https://docs.pollar.xyz/docs/operator-guide/wallets/account-funding). If your program takes a separate payer account (an Anchor `fee_payer`), pass `SOLANA_FEE_PAYER` from `@pollar/core` as that account: Pollar puts your gas wallet there when **Also pay the rent** is on, and the user's wallet otherwise. Your dApp builds the same instruction either way.
 
 ### Allow every instruction
 
@@ -73,7 +73,7 @@ When you add a program, Pollar records the slot of its current code. On a live a
 | **Calls per user per day** | Sponsored calls one user may make per UTC day. Default 50. |
 | **Daily cap** | Lamports your app pays per UTC day for these calls, fees and rent together. On a live app nothing is sponsored until you set one. |
 
-Past a limit the call still runs, paid by the user's wallet. On an app on credits, the fee is charged as `program.call:SOLANA` and the rent as `reserve.program_accounts:SOLANA`.
+A call counts when it goes out: a managed wallet's at once, a co-signed one's once the user approves, an external wallet's at its submit. A request the user rejects, or a build never submitted, counts nothing. Past a limit the call still runs, paid by the user's wallet; if the limit fills between the build and the submit, the submit answers `SOLANA_PROGRAM_SPONSOR_CAP_REACHED` and the call is built again. On an app on credits, the fee is charged as `program.call:SOLANA` and the rent as `reserve.program_accounts:SOLANA`.
 
 ---
 

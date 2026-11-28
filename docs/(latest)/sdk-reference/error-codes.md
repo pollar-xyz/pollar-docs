@@ -295,6 +295,7 @@ From `client.solana.callProgram` and `client.solana.simulateProgramCall` (`POST 
 | `SOLANA_PROGRAM_WILDCARD_MAINNET` | Allowing every instruction on a live app | List each instruction |
 | `SOLANA_PROGRAM_POLICY_NOT_FOUND` | No such program policy in this app | Reload the list |
 | `SOLANA_PROGRAM_IDL_NOT_FOUND` | Loading instructions for a program that publishes no Anchor IDL in this environment | Type the names or hex discriminators |
+| `SOLANA_PROGRAM_SPONSOR_CAP_REACHED` | The app's daily sponsorship cap filled between the build and the submit | Build the call again with the same idempotencyKey; it is built for the wallet to pay |
 
 ## Swaps
 
