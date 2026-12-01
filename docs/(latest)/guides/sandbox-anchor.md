@@ -1,10 +1,10 @@
 ---
-title: "Testnet Sandbox Anchor (ARS, PEN and COP)"
-description: "A public testnet anchor to test ARS, PEN and COP on-ramps and off-ramps end to end over SEP-10 and SEP-24."
+title: "Testnet Sandbox Anchor (ARS, PEN, COP and BOB)"
+description: "A public testnet anchor to test ARS, PEN, COP and BOB on-ramps and off-ramps end to end over SEP-10 and SEP-24."
 ---
 
 Public Stellar **testnet** anchor at `https://sandbox-anchor.pollar.xyz`. It behaves like a real Latin American
-fiat anchor for **ARS** (Argentina), **PEN** (Peru) and **COP** (Colombia): same SEP endpoints, fields, statuses, fees and limits. Use it
+fiat anchor for **ARS** (Argentina), **PEN** (Peru), **COP** (Colombia) and **BOB** (Bolivia): same SEP endpoints, fields, statuses, fees and limits. Use it
 to build and test on-ramps (deposit) and off-ramps (withdrawal) end to end.
 
 - No real money moves. No real KYC. Not affiliated with any real anchor.
@@ -16,7 +16,7 @@ to build and test on-ramps (deposit) and off-ramps (withdrawal) end to end.
 ## Solana devnet ramps (Pollar Test mode)
 
 The sandbox also buys and sells **Circle's devnet USDC on Solana** (mint `4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU`)
-against **ARS, PEN, COP and USD**, paid by a simulated bank transfer. It is how a Pollar app in Test mode with Solana
+against **ARS, PEN, COP, BOB and USD**, paid by a simulated bank transfer. It is how a Pollar app in Test mode with Solana
 gets on-ramps and off-ramps: testnet has no bridges, so the USDC is delivered and collected directly on devnet.
 
 In Pollar:
@@ -29,15 +29,15 @@ In Pollar:
 4. **Off-ramp:** the order asks for an account holder and a bank account number (any digits; the payout is simulated).
    The user's wallet sends the USDC with the order's memo, and the order completes when the sandbox sees it.
 
-| | ARS | PEN | COP | USD |
-| --- | --- | --- | --- | --- |
-| Buy, per order | 1450 to 7250 | 3.7 to 18.5 | 4000 to 20000 | 1 to 5 |
-| Sell, per order | 1450 to 145000 | 3.7 to 370 | 4000 to 400000 | 1 to 100 |
-| Fee (buy / sell) | 145 + 1% / 2% | 0.37 + 1% / 2% | 400 + 1% / 2% | 0.10 + 1% / 2% |
+| | ARS | PEN | COP | BOB | USD |
+| --- | --- | --- | --- | --- | --- |
+| Buy, per order | 1450 to 7250 | 3.7 to 18.5 | 4000 to 20000 | 6.96 to 34.80 | 1 to 5 |
+| Sell, per order | 1450 to 145000 | 3.7 to 370 | 4000 to 400000 | 6.96 to 696 | 1 to 100 |
+| Fee (buy / sell) | 145 + 1% / 2% | 0.37 + 1% / 2% | 400 + 1% / 2% | 0.70 + 1% / 2% | 0.10 + 1% / 2% |
 
-A wallet can buy up to **20 USDC a day**, across all four currencies. Sales do not count toward it.
+A wallet can buy up to **20 USDC a day**, across all five currencies. Sales do not count toward it.
 
-Rates: 1 USDC = 1450 ARS = 3.7 PEN = 4000 COP = 1 USD. Live values: `GET https://sandbox-anchor.pollar.xyz/api/ramp/v1/info`.
+Rates: 1 USDC = 1450 ARS = 3.7 PEN = 4000 COP = 6.96 BOB = 1 USD. Live values: `GET https://sandbox-anchor.pollar.xyz/api/ramp/v1/info`.
 
 Magic amounts also apply, on the amount the user pays: the fiat cents of an on-ramp and the USDC cents of an off-ramp
 (`.13` error, `.66` refunded, `.77` expired, `.11` too small, `.99` too large, `.55` no market). The sandbox's USDC comes
@@ -56,6 +56,7 @@ smaller amount or later; off-ramps keep working and refill it.
 | ARS issuer | `GCLAJ3NUQJPUIXMOP6EEQOOK556X6JUBSQEDGIYN2QD4MBEF3EVKCMDR` |
 | PEN issuer | `GCCMUNJUUZSKIGVRE74GW4ITWEWZZXNMSVVDL56MJY44F4MINGDUPNKM` |
 | COP issuer | `GANBN4BRF5IAQOXVAPJ2GW6ZGWMZF6NMJR3DL2SJWE4ZHTUWILWTAUPD` |
+| BOB issuer | Read it from the stellar.toml (`[[CURRENCIES]]` with `code = "BOB"`) |
 | USDC (Circle testnet) issuer | `GBBD47IF6LWK7P7MDEVSCWR7DPUWV3NY3DTQEVFL4NAT4AQH3ZLLFLA5` |
 | USDC SAC (Soroban) | `CBIELTK6YBZJU5UP2WWQEUCYKLPU6AUNZ2BQ4WWFEIE3USCIHMXQDAMA` |
 
@@ -71,29 +72,29 @@ stellar.toml instead of hardcoding them.
 ### USDC and the DEX
 
 USDC is **not** issued by the sandbox and is not in its stellar.toml. It is Circle's testnet USDC. The sandbox keeps DEX
-offers between ARS, PEN, COP, XLM and USDC, so path payments such as ARS -> USDC or USDC -> COP work on testnet. Default
-rates: 1 USDC = 1450 ARS = 3.7 PEN = 4000 COP = 4 XLM, with a 1% spread. Get testnet USDC from https://faucet.sozu.capital or
+offers between ARS, PEN, COP, BOB, XLM and USDC, so path payments such as ARS -> USDC or USDC -> COP work on testnet. Default
+rates: 1 USDC = 1450 ARS = 3.7 PEN = 4000 COP = 6.96 BOB = 4 XLM, with a 1% spread. Get testnet USDC from https://faucet.sozu.capital or
 https://faucet.circle.com.
 
 ## Prerequisites for a user account
 
 1. Create a testnet account and fund it with friendbot: `https://friendbot.stellar.org?addr=G...`.
-2. Add a trustline to `ARS`, `PEN` or `COP` (issuer above). A deposit to an account without the trustline ends in `error`
+2. Add a trustline to `ARS`, `PEN`, `COP` or `BOB` (issuer above). A deposit to an account without the trustline ends in `error`
    with the message `the account has no trustline to ARS:G...`.
 
-## Getting ARS, PEN or COP (minting)
+## Getting ARS, PEN, COP or BOB (minting)
 
-There is no public mint endpoint, and the issuer secret is never exposed. A user account gets ARS, PEN or COP in one of
+There is no public mint endpoint, and the issuer secret is never exposed. A user account gets ARS, PEN, COP or BOB in one of
 two ways:
 
 1. **SEP-24 deposit (the on-ramp is the mint).** Run a deposit (see below), and in the hosted bank ticket press
    **"Simular transferencia recibida"**. The anchor's distribution account sends `amount_out` of the asset to the user
    account on-chain. This is the intended way to get funds, and it needs no real money. Each deposit is limited by the
-   per-operation range (about 1 to 5 USD: ARS 1450 to 7250, PEN 3.7 to 18.5, COP 4000 to 20000) and by the daily
-   deposit cap per account (about 20 USD: ARS 29000, PEN 74, COP 80000).
+   per-operation range (about 1 to 5 USD: ARS 1450 to 7250, PEN 3.7 to 18.5, COP 4000 to 20000, BOB 6.96 to 34.80) and by the daily
+   deposit cap per account (about 20 USD: ARS 29000, PEN 74, COP 80000, BOB 139.20).
    Example: deposit `5000` ARS -> fee `145 + 1%` = `195.00` -> the account receives `4805.00` ARS.
 2. **Buy on the testnet DEX.** The sandbox keeps offers against XLM and USDC, so a friendbot-funded account can swap
-   XLM (or testnet USDC) into ARS/PEN/COP with a path payment to itself:
+   XLM (or testnet USDC) into ARS/PEN/COP/BOB with a path payment to itself:
 
 ```ts
 // Needs the ARS trustline first. Spends at most 10 XLM and receives exactly 1000 ARS.
@@ -111,7 +112,7 @@ Operation.pathPaymentStrictReceive({
    every offer that sells the sandbox's USDC is capped at 20 USDC, so swaps into USDC are small by design.
 
 Operators of the sandbox (not integrators) can issue new supply to a liquidity wallet with
-`pnpm cli mint <liquidityAccountId> <ARS|PEN|COP> <amount>`. This pays from the issuer to that liquidity wallet only, and it
+`pnpm cli mint <liquidityAccountId> <ARS|PEN|COP|BOB> <amount>`. This pays from the issuer to that liquidity wallet only, and it
 is used to keep the DEX offers funded.
 
 ## Flow overview
@@ -152,14 +153,16 @@ Base: `https://sandbox-anchor.pollar.xyz/transfer24`. CORS is open (OPTIONS pref
 ```json
 {
   "deposit": {
-    "ARS": { "enabled": true, "min_amount": 1450, "max_amount": 14500, "fee_fixed": 145, "fee_percent": 1 },
-    "PEN": { "enabled": true, "min_amount": 3.7, "max_amount": 37, "fee_fixed": 0.37, "fee_percent": 1 },
-    "COP": { "enabled": true, "min_amount": 4000, "max_amount": 40000, "fee_fixed": 400, "fee_percent": 1 }
+    "ARS": { "enabled": true, "min_amount": 1450, "max_amount": 7250, "fee_fixed": 145, "fee_percent": 1 },
+    "PEN": { "enabled": true, "min_amount": 3.7, "max_amount": 18.5, "fee_fixed": 0.37, "fee_percent": 1 },
+    "COP": { "enabled": true, "min_amount": 4000, "max_amount": 20000, "fee_fixed": 400, "fee_percent": 1 },
+    "BOB": { "enabled": true, "min_amount": 6.96, "max_amount": 34.8, "fee_fixed": 0.7, "fee_percent": 1 }
   },
   "withdraw": {
-    "ARS": { "enabled": true, "min_amount": 1450, "max_amount": 14500, "fee_fixed": 145, "fee_percent": 2 },
-    "PEN": { "enabled": true, "min_amount": 3.7, "max_amount": 37, "fee_fixed": 0.37, "fee_percent": 2 },
-    "COP": { "enabled": true, "min_amount": 4000, "max_amount": 40000, "fee_fixed": 400, "fee_percent": 2 }
+    "ARS": { "enabled": true, "min_amount": 1450, "max_amount": 145000, "fee_fixed": 145, "fee_percent": 2 },
+    "PEN": { "enabled": true, "min_amount": 3.7, "max_amount": 370, "fee_fixed": 0.37, "fee_percent": 2 },
+    "COP": { "enabled": true, "min_amount": 4000, "max_amount": 400000, "fee_fixed": 400, "fee_percent": 2 },
+    "BOB": { "enabled": true, "min_amount": 6.96, "max_amount": 696, "fee_fixed": 0.7, "fee_percent": 2 }
   },
   "fee": { "enabled": true, "authentication_required": true },
   "transactions": { "enabled": true, "authentication_required": true },
@@ -176,7 +179,7 @@ Body (JSON or form):
 
 | Field | Required | Notes |
 | --- | --- | --- |
-| `asset_code` | yes | `ARS`, `PEN` or `COP` |
+| `asset_code` | yes | `ARS`, `PEN`, `COP` or `BOB` |
 | `asset_issuer` | no | If sent, must match the sandbox issuer |
 | `account` | no | Defaults to the JWT account; must equal it (else `403`) |
 | `amount` | no | Prefills the form; up to 2 decimals |
@@ -199,7 +202,7 @@ the JWT account (and memo). `404` if not found.
 
 ### GET /transactions
 
-`?asset_code=ARS|PEN|COP` (required), `kind=deposit|withdrawal`, `limit` (max 200), `no_older_than` (ISO 8601),
+`?asset_code=ARS|PEN|COP|BOB` (required), `kind=deposit|withdrawal`, `limit` (max 200), `no_older_than` (ISO 8601),
 `paging_id` (a transaction id; returns older ones). Newest first.
 
 ### GET /fee
@@ -220,7 +223,7 @@ Amounts are strings with 2 decimals. Null fields are omitted.
 | `external_transaction_id` | Simulated bank transfer id (`DEP-...` / `WDR-...`) |
 | `from`, `to`, `message`, `refunded`, `refunds` | |
 | `withdraw_anchor_account`, `withdraw_memo`, `withdraw_memo_type` (`hash`) | Withdrawal only, present after the form is submitted. Memo is 32 bytes, base64 |
-| `external_extra`, `external_extra_text` | Deposit only: the fake bank ticket (`CBU` for ARS, `CCI` for PEN, account number for COP, alias, holder, bank, REF) |
+| `external_extra`, `external_extra_text` | Deposit only: the fake bank ticket (`CBU` for ARS, `CCI` for PEN, account number for COP and BOB, alias, holder, bank, REF) |
 
 ## Statuses
 
@@ -248,7 +251,7 @@ Steps (Spanish UI):
    **"Simular transferencia recibida"** and the anchor sends `amount_out` of the asset on-chain to the user account
    (with the memo, if any) -> `completed`.
 3. **Withdrawal**: amount -> destination (holder + `CBU` of 22 digits for ARS, `CCI` of 20 digits for PEN, an account
-   number of 10 to 16 digits for COP) -> confirm.
+   number of 10 to 16 digits for COP, 8 to 15 for BOB) -> confirm.
    The transaction moves to `pending_user_transfer_start` and shows `withdraw_anchor_account` + `withdraw_memo`.
 
 ### Paying a withdrawal
@@ -256,7 +259,7 @@ Steps (Spanish UI):
 Build a Stellar payment from the user account:
 
 - destination: `withdraw_anchor_account`
-- asset: the same ARS/PEN/COP asset (code **and** issuer)
+- asset: the same ARS/PEN/COP/BOB asset (code **and** issuer)
 - amount: at least `amount_in`
 - memo: `Memo.hash(Buffer.from(withdraw_memo, 'base64'))`
 
@@ -271,21 +274,22 @@ Any other cents complete normally.
 
 | Ends in | Examples | Final status |
 | --- | --- | --- |
-| `.13` | `2000.13` ARS, `5.13` PEN, `5000.13` COP | `error` |
-| `.66` | `2000.66` ARS, `5.66` PEN, `5000.66` COP | `refunded` (with a `refunds` object) |
-| `.77` | `2000.77` ARS, `5.77` PEN, `5000.77` COP | `expired` |
-| `.11` | `2000.11` ARS, `5.11` PEN, `5000.11` COP | `too_small` |
-| `.99` | `2000.99` ARS, `5.99` PEN, `5000.99` COP | `too_large` |
-| `.55` | `2000.55` ARS, `5.55` PEN, `5000.55` COP | `no_market` |
+| `.13` | `2000.13` ARS, `5.13` PEN, `5000.13` COP, `20.13` BOB | `error` |
+| `.66` | `2000.66` ARS, `5.66` PEN, `5000.66` COP, `20.66` BOB | `refunded` (with a `refunds` object) |
+| `.77` | `2000.77` ARS, `5.77` PEN, `5000.77` COP, `20.77` BOB | `expired` |
+| `.11` | `2000.11` ARS, `5.11` PEN, `5000.11` COP, `20.11` BOB | `too_small` |
+| `.99` | `2000.99` ARS, `5.99` PEN, `5000.99` COP, `20.99` BOB | `too_large` |
+| `.55` | `2000.55` ARS, `5.55` PEN, `5000.55` COP, `20.55` BOB | `no_market` |
 
 Deposits apply the outcome when the transfer is marked received; withdrawals when the user's payment arrives.
 
 ## Limits
 
-- Deposits, about 1 to 5 USD per operation: ARS 1450 to 7250, PEN 3.7 to 18.5, COP 4000 to 20000.
-- Withdrawals, about 1 to 100 USD per operation: ARS 1450 to 145000, PEN 3.7 to 370, COP 4000 to 400000.
+- Deposits, about 1 to 5 USD per operation: ARS 1450 to 7250, PEN 3.7 to 18.5, COP 4000 to 20000, BOB 6.96 to
+  34.80.
+- Withdrawals, about 1 to 100 USD per operation: ARS 1450 to 145000, PEN 3.7 to 370, COP 4000 to 400000, BOB 6.96 to 696.
 - Live values are in `/info`. Out of range -> form error.
-- Daily deposit cap per account and asset (UTC day), about 20 USD: ARS 29000, PEN 74, COP 80000. Withdrawals do
+- Daily deposit cap per account and asset (UTC day), about 20 USD: ARS 29000, PEN 74, COP 80000, BOB 139.20. Withdrawals do
   not count.
 - Rate limits: per IP burst 120 then 2 req/s; per account burst 60 then 1 req/s. Over the limit -> `429` with
   `Retry-After`. Poll `/transaction` every 5 seconds or slower.
@@ -359,7 +363,7 @@ if (tx.status === 'pending_user_transfer_start') {
 
 ## Common pitfalls
 
-- Deposit ends in `error` "no trustline": add the ARS/PEN/COP trustline before depositing.
+- Deposit ends in `error` "no trustline": add the ARS/PEN/COP/BOB trustline before depositing.
 - Withdrawal stuck in `pending_user_transfer_start`: the payment had no hash memo, a text memo, or went to a hardcoded
   address instead of `withdraw_anchor_account`.
 - Interactive page says expired: the `url` token lives 15 minutes; start a new transaction.
