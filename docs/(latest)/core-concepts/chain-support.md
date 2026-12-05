@@ -4,7 +4,7 @@ title: "Chain Support"
 
 Pollar is multichain. An app enables the chains it wants under **Wallets > Settings > Enabled chains** ([Wallets > Settings](https://docs.pollar.xyz/docs/operator-guide/wallets/settings)), and every user gets **one wallet per enabled chain** from the same login. This page is the single place that says what works where.
 
-**Solana is fully supported** for the product's core: sign-in, Pollar-managed, co-signed and self-custody wallets, SOL and SPL token balances, sponsored transfers, history and, on Live, swaps through Jupiter and Titan. Stellar additionally carries earn, token distribution and the Soroban policies. Polygon has wallets, balances, token sends and ramps. Ramps reach Solana through a Circle CCTP bridge leg.
+**Solana is fully supported** for the product's core: sign-in, Pollar-managed, co-signed and self-custody wallets, SOL and SPL token balances, sponsored transfers, history and, on Live, swaps through Jupiter and Titan. Stellar additionally carries earn, token distribution and the Soroban policies. Polygon has wallets, balances, token sends and ramps. Ramps reach Solana through a Circle CCTP bridge leg. **Hedera** is available on Test mode only, with Pollar-managed wallets, HBAR and HTS token balances and sponsored transfers (see [Hedera](#hedera-test-mode)).
 
 ---
 
@@ -70,6 +70,27 @@ Legend: **Yes** = works today on that chain. **n/a** = the chain has no such con
 | Transaction policy (account merge, max fee) | Yes | n/a | n/a | [Transaction rules](https://docs.pollar.xyz/docs/operator-guide/wallets/transaction-policy) |
 | Soroban auth policy | Yes | n/a | n/a | [Signing rules](https://docs.pollar.xyz/docs/operator-guide/wallets/auth-policy) |
 | Contract-call sponsorship rules | Yes | n/a | n/a | [Sponsored fees](https://docs.pollar.xyz/docs/operator-guide/wallets/sponsorship) |
+
+---
+
+## Hedera (Test mode)
+
+Hedera runs on Test mode only (Hedera testnet); a Live app cannot enable it yet. What works today:
+
+| Feature | Hedera | Where |
+|---|:---:|---|
+| Social / email login creates a wallet | Yes, Pollar-managed only (no Turnkey, no own-wallet sign-in) | `@pollar/core` `login()`; the wallet is in `getWallets()` with `chain: 'HEDERA'` |
+| Wallet address | The account id, `0.0.N` | `getWallets()` |
+| Native balance | HBAR (8 decimals) | `refreshBalance()`, `<WalletBalanceModal>` |
+| Token balances and per-app token catalog | HTS tokens, by token id (`0.0.N`) | [Tokens](https://docs.pollar.xyz/docs/operator-guide/wallets/tokens-trustlines) |
+| Holding a token needs an on-chain entry | n/a: accounts accept any token | automatic |
+| Starting balance | n/a: Pollar creates the account and pays its fees | automatic |
+| `sendPayment()` from a managed wallet | Yes (HBAR and HTS, integer base units) | `sendPayment({ chain: 'HEDERA', destination, amount, mint? })` |
+| Fee sponsorship on transfers | Yes, always: Pollar's Hedera account pays every fee | automatic |
+| `<SendModal>` / `<ReceiveModal>`, history with explorer links | Yes (HashScan) | [Payments UI](https://docs.pollar.xyz/docs/guides/payments-ui) |
+| Ramps, cards funding, swaps, bridge, earn, distribution | No | |
+
+Enable it under **Wallets > Settings > Enabled chains** like any other chain. A testnet USDC is `0.0.429274`.
 
 ---
 
