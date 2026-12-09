@@ -80,7 +80,7 @@ Hedera runs on Test mode only (Hedera testnet); a Live app cannot enable it yet.
 | Feature | Hedera | Where |
 |---|:---:|---|
 | Social / email login creates a wallet | Yes, Pollar-managed only (no Turnkey, no own-wallet sign-in) | `@pollar/core` `login()`; the wallet is in `getWallets()` with `chain: 'HEDERA'` |
-| Wallet address | The account id, `0.0.N` | `getWallets()` |
+| Wallet address | The account id, `0.0.N`. EVM wallets (MetaMask) send to its EVM address instead: `hederaEvmAddress()`, also shown in `<ReceiveModal>` | `getWallets()` |
 | Native balance | HBAR (8 decimals) | `refreshBalance()`, `<WalletBalanceModal>` |
 | Token balances and per-app token catalog | HTS tokens, by token id (`0.0.N`) | [Tokens](https://docs.pollar.xyz/docs/operator-guide/wallets/tokens-trustlines) |
 | Holding a token needs an on-chain entry | n/a: accounts accept any token | automatic |
@@ -88,9 +88,12 @@ Hedera runs on Test mode only (Hedera testnet); a Live app cannot enable it yet.
 | `sendPayment()` from a managed wallet | Yes (HBAR and HTS, integer base units) | `sendPayment({ chain: 'HEDERA', destination, amount, mint? })` |
 | Fee sponsorship on transfers | Yes, always: Pollar's Hedera account pays every fee | automatic |
 | `<SendModal>` / `<ReceiveModal>`, history with explorer links | Yes (HashScan) | [Payments UI](https://docs.pollar.xyz/docs/guides/payments-ui) |
+| Calling smart contracts | No, planned | |
 | Ramps, cards funding, swaps, bridge, earn, distribution | No | |
 
 Enable it under **Wallets > Settings > Enabled chains** like any other chain. A testnet USDC is `0.0.429274`.
+
+Sending from MetaMask: add Hedera testnet (chain id 296, RPC `https://testnet.hashio.io/api`) and send to the wallet's EVM address, not to `0.0.N`; the funds reach the same account. Update `@pollar/*` to the release with Hedera: an older SDK cannot sign in a user of an app that enables Hedera.
 
 ---
 

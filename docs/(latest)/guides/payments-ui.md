@@ -148,7 +148,7 @@ export function ReceiveQR() {
 
 ### Pre-built receive modal
 
-Pollar ships a ready-made receive view (QR + copyable address). Open it with `openReceiveModal()`:
+Pollar ships a ready-made receive view (QR + copyable address). On Hedera it also shows the account's EVM address, for senders on MetaMask or another EVM wallet, with a hint on hover or click. Open it with `openReceiveModal()`:
 
 ```tsx
 const { openReceiveModal } = usePollar();

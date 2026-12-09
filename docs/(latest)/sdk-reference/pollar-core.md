@@ -4,7 +4,7 @@ title: "@pollar/core"
 
 Framework-agnostic TypeScript client for Pollar, for Stellar, Solana and Polygon applications. Use this package directly if you are not using React, or to build custom integrations on top of the Pollar platform.
 
-The client is multichain: a session carries one wallet per chain the app enables (`getWallets()`), balances and history are per chain, and `sendPayment()` takes a `chain`. The transaction builder (`buildTx` / `signTx` / `submitTx`) works on Stellar XDR; on Solana and Polygon use `sendPayment()`. See [Chain Support](https://docs.pollar.xyz/docs/core-concepts/chain-support) for the full matrix.
+The client is multichain: a session carries one wallet per chain the app enables (`getWallets()`), balances and history are per chain, and `sendPayment()` takes a `chain`. The transaction builder (`buildTx` / `signTx` / `submitTx`) works on Stellar XDR; on Solana, Polygon and Hedera use `sendPayment()`. See [Chain Support](https://docs.pollar.xyz/docs/core-concepts/chain-support) for the full matrix.
 
 **Version:** `0.12.0`. It talks to SDK API v3. The 0.11.x release line is documented at [@pollar/core 0.11](https://docs.pollar.xyz/docs/v0.11/pollar-core).
 
@@ -842,8 +842,8 @@ A refused call ends as `error` with the reason in `code` (`SOLANA_PROGRAM_NOT_AL
 
 One entry point for a payment on any chain. `SendPaymentParams` is a per-chain
 union; the Stellar member routes through `buildAndSignAndSubmitTx` (so external
-adapters and passkey wallets keep the split flow), the Solana and Polygon members
-are a single server-side call for a managed wallet.
+adapters and passkey wallets keep the split flow), the Solana, Polygon and Hedera
+members are a single server-side call for a managed wallet.
 
 ```typescript
 // Stellar: decimal amount and an asset
@@ -859,6 +859,10 @@ await pollar.sendPayment({
   amount: '2500000',
   mint: 'EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v',
 });
+
+// Hedera (Test mode): tinybars for HBAR (8 decimals), or an HTS token id in `mint`
+await pollar.sendPayment({ chain: 'HEDERA', destination: '0.0.11747181', amount: '100000000' });
+await pollar.sendPayment({ chain: 'HEDERA', destination: '0.0.11747181', amount: '2500000', mint: '0.0.429274' });
 ```
 
 | `chain` | `amount` | Asset field | Signing |
@@ -866,12 +870,14 @@ await pollar.sendPayment({
 | `'STELLAR'` (default) | Decimal string | `asset` | Managed: Pollar signs. External / passkey: the adapter signs |
 | `'SOLANA'` | Integer base units (lamports, or the mint's smallest unit) | `mint?` (omit for SOL) | Managed and co-signed: one call to `/tx/build-sign-submit`. External (SIWS): Pollar builds, the wallet signs via `signSolanaTransaction`, Pollar submits |
 | `'POLYGON'` | Integer base units (wei, or the token's smallest unit) | `mint?` (the ERC-20 contract) | Managed and co-signed; an external Polygon wallet is refused |
+| `'HEDERA'` | Integer base units (tinybars, or the token's smallest unit) | `mint?` (the HTS token id, `0.0.N`) | Managed only. Pollar pays the fee; `destination` is an account id (`0.0.N`) |
 
 On Solana, when the token is marked **sponsor transfers** in the dashboard, the
 app's GAS wallet is the fee payer and the recipient's associated token account is
 created in the same transaction. Sending an SPL token the sender does not hold yet
 fails with `TX_NO_TRUSTLINE`. The result is the same `SubmitOutcome` as `runTx`,
-with the Solana signature in `hash`.
+with the Solana signature in `hash`. On Hedera `hash` is the transaction id
+(`0.0.N@seconds.nanos`), which HashScan reads as `0.0.N-seconds-nanos`.
 
 ---
 
@@ -1231,6 +1237,7 @@ try {
 | `appUnavailableMessage(error)` | The text for an error the user cannot fix and the app's owner must: `SDK_CREDITS_INSUFFICIENT` or `SDK_BILLING_OVERDUE` (402). `null` for any other error. The SDK also logs one console warning for the developer |
 | `cosignRefusalMessage(error)` | The text for `SDK_COSIGN_TURNKEY_REJECTED`, with Turnkey's own reason; `null` for any other error |
 | `transactionErrorMessage(code, details)` | User-facing text for a failed transaction or approval, on-chain result codes included |
+| `hederaEvmAddress(accountId)` | The EVM address of a Hedera account id: `'0.0.11747181'` is `'0x0000000000000000000000000000000000b33f6d'`. MetaMask and other EVM wallets pay a Pollar Hedera wallet through it. `null` for anything that is not `0.0.N` |
 | `toBaseUnits(amount, decimals)` / `fromBaseUnits(base, decimals)` | Convert between a decimal string and integer base units (`'1.5'` with 9 decimals is `'1500000000'`). `toBaseUnits` throws on a malformed amount or on more fractional digits than the asset has |
 | `POLLAR_CORE_VERSION` | The installed `@pollar/core` version |
 
