@@ -124,9 +124,3 @@ After credentials are verified (whether via OTP code or OAuth callback), the Pol
 5. **Generate JWT**: issues a signed token that the SDK stores and uses for subsequent requests
 
 This sequence is identical for all providers.
-
----
-
-## Custom OAuth app `coming soon`
-
-By default, Pollar uses its own OAuth credentials for Google and GitHub. You can configure your own OAuth app credentials for a fully branded experience: users will see your app name in the OAuth consent screen instead of Pollar's.
