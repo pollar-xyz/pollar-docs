@@ -144,14 +144,19 @@ Lists the app's SDK end users, a page at a time. Query parameters, all optional:
 
 | Parameter | Values |
 |---|---|
-| `q` | Search by name, email, id or wallet |
+| `q` | Search: every word must appear, in any case, in the first or last name, the email, the user id or one of the user's wallet addresses on any chain. Up to 8 words |
+| `email` | Exact email, in any case. Use it to find one user by email; `q` also matches emails that only contain the text |
 | `filter` | `all`, `with-wallet`, `without-wallet`, `active-7d` |
 | `sortBy` | `user`, `providers`, `wallet`, `last_login_at` |
 | `sortDir` | `asc`, `desc` |
 | `page` | Page number, from 1 |
-| `limit` | Page size, 1 to 200 |
+| `limit` | Page size, 1 to 200. Default 50 |
 
-`content` is `{ items, total, page, limit, totalPages, stats }`. Each item has `id`, name, `email`, `providers`, `wallet_public_key` (the primary wallet), `wallets` (one `{ network, public_key }` per chain), `last_login_at` and `created_at`; `stats` is `{ total, withWallet, active7d }`. Code `SERVER_SDK_USERS_LIST`.
+Results always come in pages: 50 users unless `limit` says otherwise. Walk `page` up to `totalPages` to read a large app, or use the CSV export below for every user at once.
+
+A search with more than 8 words, or an `email` that is not a valid address, answers `400 VALIDATION_ERROR`.
+
+`content` is `{ items, total, page, limit, totalPages, stats }`. Each item has `id`, name, `email`, `providers`, `wallet_public_key` (the primary wallet), `wallets` (one `{ network, public_key }` per chain), `last_login_at` and `created_at`; `stats` is `{ total, withWallet, active7d }`, counted over the whole app whatever the filter or search. Code `SERVER_SDK_USERS_LIST`.
 
 ### `GET /v3/users/export.csv`
 

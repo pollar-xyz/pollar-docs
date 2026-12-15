@@ -7,6 +7,12 @@ title: "Smart Wallets (C-Addresses)"
 Unlike Pollar's custodial login (social / email -> platform-custodied G-address), a smart wallet is a **non-custodial, passkey-controlled** account: the user signs with their device credential, and Pollar sponsors the on-chain deploy and fees.
 
 > **Availability:** implemented in `@pollar/core` / `@pollar/react` **0.10.1**. It is **browser-only** for now: `@pollar/react` wires the WebAuthn ceremony automatically on web; React Native needs a native passkey provider. Some features (Swap, Earn, and manual trustlines) are **not yet supported** for smart wallets.
+>
+> **Test mode only.** Smart wallets run on testnet. A mainnet app does not offer the passkey option, whatever its sign-in look says, and the dashboard hides the toggle for it.
+>
+> **Payments only.** A smart wallet sends payments. It does not call other contracts and does not sign Soroban authorization entries for third parties.
+>
+> **One key, no recovery.** Each smart wallet has a single signer, the user's passkey. The passkey syncs through the device's keychain (iCloud Keychain, Google Password Manager), but if the user loses it, the wallet cannot be recovered.
 
 ---
 
@@ -14,7 +20,7 @@ Unlike Pollar's custodial login (social / email -> platform-custodied G-address)
 
 Smart wallet login is a distinct entry point; there is no `walletType` switch. Turn on the option and the SDK exposes it:
 
-1. **Enable it in the dashboard:** **Users -> Sign-in look -> Smart Wallet (passkey)**. This surfaces a passkey option in the login modal (`styles.smartWallet`).
+1. **Enable it in the dashboard:** **Users -> Sign-in look -> Smart Wallet (passkey)** (Test mode apps only). This surfaces a passkey option in the login modal (`styles.smartWallet`).
 2. **From the built-in modal:** `openLoginModal()` then renders a **Smart Wallet (passkey)** option with two actions: sign in (returning user) and create (new user).
 3. **Headless:** call the client directly:
 
