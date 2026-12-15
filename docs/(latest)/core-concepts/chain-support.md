@@ -64,7 +64,7 @@ Legend: **Yes** = works today on that chain. **n/a** = the chain has no such con
 | Feature | Stellar | Solana | Polygon | Where |
 |---|:---:|:---:|:---:|---|
 | Swap | Yes (SDEX, Soroswap, Aquarius) | Yes, Live only (Jupiter, Titan) | No | [Swap](https://docs.pollar.xyz/docs/operator-guide/wallets/swap) |
-| Move USDC between the user's wallets (Circle CCTP, every direction) | Yes, Live | Yes, Live | Yes, Live | [Bridge guide](https://docs.pollar.xyz/docs/guides/bridge-guide) |
+| Move USDC between the user's wallets (Circle CCTP, every direction) | Yes, Live and Test mode (testnet) | Yes, Live and Test mode (devnet) | Yes, Live and Test mode (Amoy) | [Bridge guide](https://docs.pollar.xyz/docs/guides/bridge-guide) |
 | Earn (DeFindex, Blend) | Yes | No | No | [Savings](https://docs.pollar.xyz/docs/operator-guide/wallets/earn) |
 | Token distribution (claimable rules) | Yes | No | No | [Token distribution](https://docs.pollar.xyz/docs/operator-guide/wallets/token-distribution) |
 | Transaction policy (account merge, max fee) | Yes | n/a | n/a | [Transaction rules](https://docs.pollar.xyz/docs/operator-guide/wallets/transaction-policy) |
