@@ -366,7 +366,7 @@ Who signs the burn depends on the source wallet. A Pollar-managed wallet burns a
 | `404 USER_NOT_FOUND` | A read for a user no call has named yet |
 | `404 SDK_BRIDGE_TRANSFER_NOT_FOUND` | Unknown move, or another user's |
 | `409 SDK_BRIDGE_ACTION_CHANGED` | The step to sign changed: read the move again |
-| `422 SDK_BRIDGE_UNAVAILABLE` | `reason` is `mainnet_only`, `chain_not_enabled` or `no_gas_wallet` |
+| `422 SDK_BRIDGE_UNAVAILABLE` | `reason` is `chain_not_enabled` or `no_gas_wallet` |
 | `422 SDK_BRIDGE_ROUTE_UNSUPPORTED` | Not USDC between two different chains of the three |
 | `422 SDK_BRIDGE_WALLET_NOT_READY` | `reason` is `no_wallet` (with `chain`), `no_usdc_trustline` (a Stellar destination) or `unsupported_wallet` |
 | `502` | The bridge is unavailable; retry |

@@ -1192,7 +1192,7 @@ On a live app, the user moves USDC between their own wallets on Stellar, Solana 
 
 | Method | Description |
 |---|---|
-| `getBridgeConfig()` -> `Promise<BridgeConfig>` | `directions` (`{ fromChain, toChain }[]`) the user can move in now: both chains on the app, a wallet on each. `available: false` in Test mode (`reason: 'mainnet_only'`) or when there is no pair |
+| `getBridgeConfig()` -> `Promise<BridgeConfig>` | `directions` (`{ fromChain, toChain }[]`) the user can move in now: both chains on the app, a wallet on each. `available: false` when there is no pair. A Test mode app bridges on the testnets (Stellar testnet, Solana devnet, Polygon Amoy) |
 | `quoteBridge({ fromChain, toChain, amount })` -> `Promise<BridgeQuote>` | `amountOut` (equal to `amountIn`: a Standard Transfer charges nothing), `fee` (Pollar's, in USD, charged to the app in credits; `null` when not charged), `etaSeconds`, and `signing`: `INTERNAL`, `COSIGNED`, `SELF_CUSTODY` or `EXTERNAL`. Nothing moves |
 | `bridge({ fromChain, toChain, amount, idempotencyKey? })` -> `Promise<BridgeTransfer>` | Starts the move. A Pollar-managed wallet burns at once; a co-signed one waits on `pendingAction` `COSIGN_APPROVAL`; an external one on `SIGNATURE`. A retry with the same `idempotencyKey` returns the transfer it started |
 | `signBridgeStep(transferId, actionId)` -> `Promise<BridgeTransfer>` | Signs the `SIGNATURE` action with the handler registered for its chain and encoding (`registerRampSigningHandler`, as for a ramp leg) and sends it. Call it from the user's explicit Authorize |

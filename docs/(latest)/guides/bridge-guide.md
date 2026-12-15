@@ -39,7 +39,7 @@ The whole move takes about five minutes.
 
 ## Before you start
 
-1. **Live.** Circle's contracts are on mainnet; on a Test mode app the bridge is off (`getBridgeConfig()` answers `available: false`, `reason: 'mainnet_only'`) and the modal says so.
+1. **Live and Test mode.** A Live app moves Circle's USDC on mainnet. A Test mode app moves Circle's testnet USDC between Stellar testnet, Solana devnet and Polygon Amoy, with Circle's testnet contracts: get it from https://faucet.circle.com.
 2. **Enable both chains** in **Wallets > Settings > Enabled chains**. The user needs a wallet on each side of a move.
 3. **Network fees.** Your app's network fee wallets pay the burn's fee on Stellar and Solana and the mint on every chain; on Polygon the user's wallet is topped up with the POL its burn needs. On an app on [credits](https://docs.pollar.xyz/docs/core-concepts/credits), Pollar's pool pays and charges the app.
 4. **A Stellar destination trusts USDC.** A move to Stellar is refused before anything happens when the user's Stellar wallet has no USDC trustline. Enable USDC in [Tokens](https://docs.pollar.xyz/docs/operator-guide/wallets/tokens-trustlines) so the wallet trusts it first.
@@ -156,7 +156,7 @@ Bridge calls throw a `PollarApiError`:
 
 | Code | When |
 |---|---|
-| `SDK_BRIDGE_UNAVAILABLE` | `reason` is `mainnet_only`, `chain_not_enabled`, or `no_gas_wallet` (the app has no network fee wallet on a chain the move uses) |
+| `SDK_BRIDGE_UNAVAILABLE` | `reason` is `chain_not_enabled` or `no_gas_wallet` (the app has no network fee wallet on a chain the move uses) |
 | `SDK_BRIDGE_ROUTE_UNSUPPORTED` | Not USDC between two different chains of Stellar, Solana and Polygon |
 | `SDK_BRIDGE_WALLET_NOT_READY` | `reason` is `no_wallet` (with `chain`), `no_usdc_trustline` (a Stellar destination) or `unsupported_wallet` |
 | `SDK_CREDITS_INSUFFICIENT` | The app's credits do not cover Pollar's fee |
