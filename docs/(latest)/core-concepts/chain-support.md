@@ -4,7 +4,7 @@ title: "Chain Support"
 
 Pollar is multichain. An app enables the chains it wants under **Wallets > Settings > Enabled chains** ([Wallets > Settings](https://docs.pollar.xyz/docs/operator-guide/wallets/settings)), and every user gets **one wallet per enabled chain** from the same login. This page is the single place that says what works where.
 
-**Solana is fully supported** for the product's core: sign-in, Pollar-managed, co-signed and self-custody wallets, SOL and SPL token balances, sponsored transfers, history and, on Live, swaps through Jupiter and Titan. Stellar additionally carries earn, token distribution and the Soroban policies. Polygon has wallets, balances, token sends and ramps. Ramps reach Solana through a Circle CCTP bridge leg. **Hedera** is available on Test mode only, with Pollar-managed wallets, HBAR and HTS token balances and sponsored transfers (see [Hedera](#hedera-test-mode)).
+**Solana is fully supported** for the product's core: sign-in, Pollar-managed, co-signed and self-custody wallets, SOL and SPL token balances, sponsored transfers, history and, on Live, swaps through Jupiter and Titan. Stellar additionally carries earn, token distribution and the Soroban policies. Polygon has wallets, balances, token sends and ramps. Ramps reach Solana through a Circle CCTP bridge leg. **Hedera** is available on Test mode only, with Pollar-managed wallets, HBAR and HTS token balances, sponsored transfers and the Pollar Sandbox ramps (see [Hedera](#hedera-test-mode)).
 
 ---
 
@@ -89,7 +89,8 @@ Hedera runs on Test mode only (Hedera testnet); a Live app cannot enable it yet.
 | Fee sponsorship on transfers | Yes, always: Pollar's Hedera account pays every fee | automatic |
 | `<SendModal>` / `<ReceiveModal>`, history with explorer links | Yes (HashScan) | [Payments UI](https://docs.pollar.xyz/docs/guides/payments-ui) |
 | Calling smart contracts | No, planned | |
-| Ramps, cards funding, swaps, bridge, earn, distribution | No | |
+| On/off-ramps | Yes, the Pollar Sandbox only: BOB and USD against the sandbox's own testnet USDT (an HTS token), by a simulated bank transfer | [Testnet Sandbox Anchor](https://docs.pollar.xyz/docs/guides/sandbox-anchor#hedera-testnet-ramps-pollar-test-mode) |
+| Cards funding, swaps, bridge, earn, distribution | No | |
 
 Enable it under **Wallets > Settings > Enabled chains** like any other chain. A testnet USDC is `0.0.429274`.
 

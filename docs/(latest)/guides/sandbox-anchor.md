@@ -1,6 +1,6 @@
 ---
 title: "Testnet Sandbox Anchor (ARS, PEN, COP and BOB)"
-description: "A public testnet anchor to test ARS, PEN, COP and BOB on-ramps and off-ramps end to end over SEP-10 and SEP-24."
+description: "A public testnet anchor to test ARS, PEN, COP and BOB on-ramps and off-ramps end to end over SEP-10 and SEP-24, plus Pollar Test mode ramps on Solana devnet and Hedera testnet."
 ---
 
 Public Stellar **testnet** anchor at `https://sandbox-anchor.pollar.xyz`. It behaves like a real Latin American
@@ -43,6 +43,45 @@ Magic amounts also apply, on the amount the user pays: the fiat cents of an on-r
 (`.13` error, `.66` refunded, `.77` expired, `.11` too small, `.99` too large, `.55` no market). The sandbox's USDC comes
 from Circle's faucet, so it is limited: when it cannot pay an on-ramp, the quote is refused with `NO_LIQUIDITY`. Try a
 smaller amount or later; off-ramps keep working and refill it.
+
+## Hedera testnet ramps (Pollar Test mode)
+
+The sandbox also buys and sells **USDT on Hedera testnet** against **BOB and USD**, paid by a simulated bank transfer.
+Tether issues no USDT on Hedera testnet, so this USDT is an HTS token the sandbox issues itself, **"Pollar Sandbox USDT"**
+(symbol `USDT`, 6 decimals, no value). It is how a Pollar app in Test mode with Hedera gets on-ramps and off-ramps.
+
+In Pollar:
+
+1. Enable Hedera on the app (**Wallets > Settings > Enabled chains**), then open the app's Ramps and turn on
+   **Pollar Sandbox**.
+2. Use the ramps API of the SDK as usual. The routes are `fiat -> USDT` on Hedera (on-ramp) and `USDT -> fiat`
+   (off-ramp), rail `BANK_TRANSFER`, with no KYC. The route's asset `identifier` is the token id (`0.0.N`).
+3. **On-ramp:** as on Solana, the order returns a `bank_transfer` action whose `link` opens the sandbox ticket. Press
+   **Simulate transfer** and the USDT reaches the user's Hedera wallet in a few seconds.
+4. **Off-ramp:** the order asks for an account holder and a bank account number (any digits; the payout is simulated).
+   Pollar sends the USDT from the user's wallet with the order's memo, paying the network fee itself, and the order
+   completes when the sandbox sees the transfer.
+
+| | BOB | USD |
+| --- | --- | --- |
+| Buy, per order | 6.96 to 69.60 | 1 to 10 |
+| Sell, per order | 6.96 to 696 | 1 to 100 |
+| Fee (buy / sell) | 0.70 + 1% / 2% | 0.10 + 1% / 2% |
+
+A Hedera account can buy up to **50 USDT a day**. Sales do not count toward it. Rates: 1 USDT = 6.96 BOB = 1 USD. Magic
+amounts work as on Solana (on the fiat cents of an on-ramp, the USDT cents of an off-ramp). The sandbox mints the USDT it
+pays, so an on-ramp is never refused for liquidity.
+
+Good to know:
+
+- **The token id is not a constant.** A Hedera testnet reset wipes the sandbox's account and token, and the new token gets
+  a new id. Read it from `GET https://sandbox-anchor.pollar.xyz/api/ramp/v1/info` (the `assets` entry with
+  `chain: "hedera"`) instead of hardcoding it. After a reset, Pollar's operators sync the provider's corridors again;
+  until then a Hedera order is refused (`TOKEN_MISMATCH`).
+- **The account must be able to receive the token.** Pollar wallets can: they accept any token on arrival (unlimited
+  automatic associations). An account created elsewhere must associate the token first, or the order is refused with
+  `not_associated`.
+- Transactions are Hedera transaction ids (`0.0.N@seconds.nanos`); the widget links them to HashScan.
 
 ## Addresses
 
