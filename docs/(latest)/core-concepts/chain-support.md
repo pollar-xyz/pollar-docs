@@ -53,7 +53,7 @@ Legend: **Yes** = works today on that chain. **n/a** = the chain has no such con
 
 | Feature | Stellar | Solana | Polygon | Where |
 |---|:---:|:---:|:---:|---|
-| On/off-ramps | Yes (Abroad, Anclap SEP-24, Etherfuse) | Yes (through a Circle CCTP bridge leg; on Test mode, the Pollar Sandbox pays and collects devnet USDC directly) | Yes (Stereum; Uniswap V3 swap legs) | [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps) |
+| On/off-ramps | Yes (including SEP-24 anchors) | Yes (through a Circle CCTP bridge leg; on Test mode, the Pollar Sandbox pays and collects devnet USDC directly) | Yes (Uniswap V3 swap legs) | [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps) |
 | KYC and requirement steps | Yes | Yes | Yes | chain-agnostic |
 | Cards: holder, KYC, issue, reveal | Yes | Yes | Yes | chain-agnostic |
 | Cards: fund the card from the wallet | Yes (through a Circle CCTP bridge) | Yes (straight to the provider's Solana address) | No | [Cards guide](https://docs.pollar.xyz/docs/guides/cards-guide) |

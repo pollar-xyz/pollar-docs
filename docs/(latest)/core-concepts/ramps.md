@@ -17,16 +17,7 @@ A ramp turns fiat into a token in the user's wallet (on-ramp) or a token into fi
 
 A **route** is a path of legs from a fiat currency and rail (for example BRL over Pix) to a token on a chain your app serves. A provider only settles on its own chain, so Pollar's planner adds the swap and bridge legs that get the funds from there to the user's wallet. For example, a provider that delivers USDC on Polygon reaches a Stellar-only app through a CCTP bridge leg.
 
-The providers registered today:
-
-| Provider | Settles on | Notes |
-| --- | --- | --- |
-| Abroad | Stellar | |
-| Anclap | Stellar | A SEP-24 anchor; its routes are `HOSTED`, the user picks the method inside Anclap's page |
-| Stereum | Polygon | |
-| Etherfuse | Stellar | |
-
-Bridge and PagFinance are being integrated and are not offered on any route yet.
+Some routes are `HOSTED`: the user picks the payment method inside the provider's own page, as with a SEP-24 anchor on Stellar.
 
 Which routes an app offers depends on the countries and methods it turns on under **Cash in and out > Countries and methods** and on the chains it serves. Routes end only on chains the app serves.
 

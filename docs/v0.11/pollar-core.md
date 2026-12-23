@@ -637,8 +637,8 @@ A Pollar quote is accepted for **15 minutes**. Past `expiresAt`, starting a ramp
 with that `quoteId` fails with `SDK_RAMPS_QUOTE_EXPIRED` and you request a new
 one.
 
-Providers run on much shorter clocks — Stereum's own quote lasts about a minute,
-Etherfuse's about two — and `providerExpiresAt` reports that when the provider
+Providers run on much shorter clocks — a provider's own quote can last only a
+minute or two — and `providerExpiresAt` reports that when the provider
 publishes it. **You do not have to beat it.** When you start the ramp, Pollar
 re-quotes the provider under the same parameters as the quote you were shown,
 and confirms the order against that fresh quote. A provider quote going stale
@@ -655,7 +655,7 @@ running, or logging it — not as something to enforce.
 #### The amount you asked for is not always the amount quoted
 
 Providers that price by the crypto side land *near* your figure rather than on
-it. Ask to receive 12 BOB from Stereum and the quote settles **12.13**. That is
+it. Ask to receive 12 BOB and the quote settles **12.13**. That is
 the number it will really pay, and it is what `fiatAmount` reports — show it,
 because the user will see 12.13 arrive in their bank.
 

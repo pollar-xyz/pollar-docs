@@ -64,7 +64,7 @@ Solana and Polygon wallets have no account to create: they are topped up from th
 
 A rail wallet is a user's wallet on a chain this app does not serve. It exists for one of two reasons:
 
-- a **ramp settled through it**: a ramp route can run a leg on another chain (Stereum, for example, settles on Polygon) and creates the user's wallet there, so an app that serves only Stellar can still have Polygon wallets for its users;
+- a **ramp settled through it**: a ramp route can run a leg on another chain (for example, with a provider that settles on Polygon) and creates the user's wallet there, so an app that serves only Stellar can still have Polygon wallets for its users;
 - the app **switched the chain off** after the wallets existed (see [Disabling a chain](https://docs.pollar.xyz/docs/operator-guide/wallets/settings#disabling-a-chain)).
 
 It belongs to the user, and nothing in your app shows it to them, so a balance there is money waiting between two steps of a ramp. Use the **Rail** filter (**Rail: all** / **Only rail** / **Hide rail**) to see them; [Accounts](https://docs.pollar.xyz/docs/operator-guide/users/accounts) also marks them. The ramp orders that moved funds through them are under [Cash in and out > Orders](https://docs.pollar.xyz/docs/operator-guide/ramps/orders).

@@ -663,7 +663,7 @@ Turns the quote the user accepted into an order and runs its first leg, so the a
 ```typescript
 const order = await pollar.createRampOrder({
   quoteId: quote.quoteId,
-  // An Abroad payout to Brazil: the quote's requiredFields name these keys.
+  // A payout to Brazil over Pix: the quote's requiredFields name these keys.
   payee: { pixKeyType: 'EMAIL', bankAccount: 'ana@example.com' },
 });
 ```

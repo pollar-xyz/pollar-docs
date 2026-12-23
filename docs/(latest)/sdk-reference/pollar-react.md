@@ -592,7 +592,7 @@ Labels, help and options show in the modal's language; a form without the Portug
 
 ### `<RegistryCheckModal>`
 
-One `REGISTRY_CHECK` step (SEGIP, the Bolivian civil registry, through Stereum). Shows the user's verified identity prefilled and read-only; only the surname split and the CI complement can be edited. A check the registry did not confirm is held for review and the modal shows that state with nothing to retry.
+One `REGISTRY_CHECK` step (SEGIP, the Bolivian civil registry). Shows the user's verified identity prefilled and read-only; only the surname split and the CI complement can be edited. A check the registry did not confirm is held for review and the modal shows that state with nothing to retry.
 
 ```tsx
 import { RegistryCheckModal } from '@pollar/react';
