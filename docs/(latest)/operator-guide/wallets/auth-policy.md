@@ -67,7 +67,7 @@ Every rejection answers `403` (or `400` for a malformed request) with a code, pl
 | `SOROBAN_AUTH_CONTRACT_NOT_ALLOWED` | A contract in the tree has no row | Add it, and remember the sub-invocations |
 | `SOROBAN_AUTH_FUNCTION_NOT_ALLOWED` | The contract is allowed, the function is not | Check the exact spelling and case against the contract |
 | `SOROBAN_AUTH_ADDRESS_MISMATCH` | The entry authorizes a different address than the caller's wallet | Build the entry for the session's own address |
-| `SOROBAN_AUTH_ENTRY_INVALID` | Not a valid `SorobanAuthorizationEntry`, or not address-credentials | See below |
+| `SOROBAN_AUTH_ENTRY_INVALID` | Not a valid `SorobanAuthorizationEntry`, or its credentials are not `ADDRESS` or `ADDRESS_V2` | See below |
 | `SOROBAN_AUTH_EXPIRATION_TOO_LONG` | `validUntilLedger` is in the past or beyond the window | Recompute it from the latest ledger |
 
 Full list, with the save-time codes: [Error Codes](https://docs.pollar.xyz/docs/sdk-reference/error-codes).
@@ -82,7 +82,7 @@ Full list, with the save-time codes: [Error Codes](https://docs.pollar.xyz/docs/
 
 **`SOROBAN_AUTH_FUNCTION_NOT_ALLOWED` on a function I allowlisted.** Compare the two strings character for character. `Transfer` against `transfer` is the usual answer; so is a trailing space, or `transfer()` written with parentheses. Re-saving the row will now refuse a name the contract does not have.
 
-**`SOROBAN_AUTH_ENTRY_INVALID` on an entry that looks right.** Send the `SorobanAuthorizationEntry` itself, base64-encoded. A `HashIDPreimage` (the structure that gets hashed and signed, which some tooling exposes under a similar name) is a different type and is refused. Source-account entries are also refused here: they are covered by the transaction envelope's signature, not by this endpoint.
+**`SOROBAN_AUTH_ENTRY_INVALID` on an entry that looks right.** Send the `SorobanAuthorizationEntry` itself, base64-encoded. A `HashIDPreimage` (the structure that gets hashed and signed, which some tooling exposes under a similar name) is a different type and is refused. Source-account entries are also refused here: they are covered by the transaction envelope's signature, not by this endpoint. Address credentials in both formats are accepted: `SOROBAN_CREDENTIALS_ADDRESS` and the CAP-71 `SOROBAN_CREDENTIALS_ADDRESS_V2` that stellar-sdk 17 simulates by default. Entries with delegates (`ADDRESS_WITH_DELEGATES`) are refused.
 
 ---
 

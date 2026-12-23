@@ -349,6 +349,8 @@ Like every signature, it passes the app's [signature confirmation](https://docs.
 
 `validUntilLedger` is the absolute ledger the signature expires at; compute it from the network's latest ledger. Your app's validity window caps how far ahead it may be (120 ledgers by default, 300 at most).
 
+The entry carries address credentials: `SOROBAN_CREDENTIALS_ADDRESS`, or, from 0.12.1, the CAP-71 `SOROBAN_CREDENTIALS_ADDRESS_V2` that stellar-sdk 17 simulates by default, whose signature also covers the address. Both are signed the same way, and so does `pollar.stellar.authEntrySigner()` with the preimage stellar-sdk hands it for either. Entries with delegates (`SOROBAN_CREDENTIALS_ADDRESS_WITH_DELEGATES`) are refused.
+
 ```typescript
 const result = await pollar.signAuthEntry(entryXdr, { validUntilLedger: latestLedger + 100 });
 

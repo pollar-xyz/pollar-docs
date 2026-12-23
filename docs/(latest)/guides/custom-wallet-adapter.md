@@ -273,7 +273,7 @@ A user who logged in with email or Google holds a wallet Pollar custodies. The s
 
 6. The user logs in with your adapter, which signs the SEP-10 challenge of the same `G...` address with the new key. Pollar resolves the same user.
 
-Every step can be retried. The ledger decides: once the rotation is on-chain, a build answers `409 SIGNER_ROTATION_DONE` and builds nothing. A Pollar session that is still open keeps reading balances and history, and a server signature answers `EXTERNAL_WALLET_SERVER_SIGN`. The signer of a Stellar account is an ed25519 key (a `G...` public key); a WebAuthn passkey (P-256) cannot be one.
+Every step can be retried. The ledger decides: once the rotation is on-chain, a build answers `409 SIGNER_ROTATION_DONE` and builds nothing. From then on the wallet is an external wallet: its next rotation (the user on a new device) takes a new grant and follows the steps for external wallets above, with no `signerProof`. A Pollar session that is still open keeps reading balances and history, and a server signature answers `EXTERNAL_WALLET_SERVER_SIGN`. The signer of a Stellar account is an ed25519 key (a `G...` public key); a WebAuthn passkey (P-256) cannot be one.
 
 ---
 

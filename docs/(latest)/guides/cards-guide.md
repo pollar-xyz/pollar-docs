@@ -39,6 +39,7 @@ Steps 1 to 3 and 5 do not depend on the chain. Funding does.
 2. **Enable the chains your users fund from** in **Wallets > Settings > Enabled chains**: Stellar, Solana, Polygon or any of them. The chain the provider receives on does not have to be one of them.
 3. **Live.** The card provider available today works on Live only.
 4. **Who pays the network fee.** The app, on every route and whatever its [Sponsored fees](https://docs.pollar.xyz/docs/operator-guide/wallets/sponsorship) settings say, as in a ramp. On an app on [credits](https://docs.pollar.xyz/docs/core-concepts/credits), Pollar's pool pays and charges the app; each route's price is in [Credits](https://docs.pollar.xyz/docs/core-concepts/credits).
+5. **Your own provider account (optional).** If you have an account with the card provider, your users' cards can live there instead of Pollar's: enter your API key and pick one of your own KYC options in [Providers](https://docs.pollar.xyz/docs/operator-guide/cards/providers#your-own-provider-account). Your backend can then call the provider directly for the same users, and the SDK calls on this page work the same. Do it before your users get cards: an app with card holders at a provider cannot move them to another account.
 
 ---
 

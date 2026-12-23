@@ -264,7 +264,7 @@ Every denial here also carries `applicationId` and `applicationName`: the app th
 | `SOROBAN_AUTH_CONTRACT_NOT_ALLOWED` | A contract in the invocation tree is not allowlisted               | Add it; sub-invocations each need their own row                 |
 | `SOROBAN_AUTH_FUNCTION_NOT_ALLOWED` | The contract is allowlisted, the invoked function is not           | Names match exactly: `Transfer` is not `transfer`               |
 | `SOROBAN_AUTH_ADDRESS_MISMATCH`     | The entry authorizes an address other than the caller's wallet     | Build the entry for the session's own address                   |
-| `SOROBAN_AUTH_ENTRY_INVALID`        | Not a valid `SorobanAuthorizationEntry`, or not address-credentials | Send the entry itself: a `HashIDPreimage` is a different type   |
+| `SOROBAN_AUTH_ENTRY_INVALID`        | Not a valid `SorobanAuthorizationEntry`, or its credentials are not `ADDRESS` or `ADDRESS_V2` | Send the entry itself: a `HashIDPreimage` is a different type   |
 | `SOROBAN_AUTH_EXPIRATION_TOO_LONG`  | `validUntilLedger` is in the past or beyond the app's window       | Recompute from the latest ledger; the ceiling is 300 ledgers     |
 | `SOROBAN_AUTH_SIGN_FAILED`          | The entry passed the allowlist but signing failed                  | Retry: this one is on Pollar's side                             |
 

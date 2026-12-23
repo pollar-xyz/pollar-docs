@@ -229,6 +229,8 @@ Ramp quotes and orders are created by the end user through the SDK, not through 
 | `set_card_provider_enabled` | `cardProviderId`, `enabled` | Turn a provider on or off. **Asks first** | `applications:write` |
 | `set_card_provider_kyc_return_url` | `cardProviderId`, `returnUrl` | Where the user returns after card KYC. **Asks first** | `applications:write` |
 | `set_card_label` | `cardProviderId`, `cardLabel` | The label printed on the app's cards. **Asks first** | `applications:write` |
+| `get_card_provider_credentials` | `cardProviderId` | The app's own account at the provider: whether own keys are on, the key's last characters (never the key), its card holders there and its own KYC option, with the ones it can choose | `applications:read` |
+| `update_card_provider_credentials` | `cardProviderId`, `useOwnKeys`, `apiKey?`, `ownKycOptionId?` | Run the app's cards on its own provider account, or back on Pollar's. A production key on a mainnet app, a sandbox key on a testnet app; one of the app's own KYC options when the provider verifies identity (create one with `create_own_didit_kyc`). Refused while the app has card holders at the provider if it would switch accounts. **Asks first** | `applications:write` |
 | `list_card_holders` | `cardProviderId?`, `limit?`, `offset?` | Card holders (paginated) | `applications:read` |
 | `list_card_holder_transactions` | `holderId`, `limit?`, `offset?` | One holder's card transactions (paginated) | `applications:read` |
 
