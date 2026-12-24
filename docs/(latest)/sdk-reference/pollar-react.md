@@ -173,7 +173,7 @@ See [`useChains()`](#usechains) for the app's chain order and the primary chain,
 
 ### Co-signed wallets, recovery and confirmations
 
-These fields matter for an app whose wallets live in Turnkey (co-signed or self-custody). See [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets).
+These fields matter for an app whose wallets are co-signed or self-custody. See [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets).
 
 | Property                  | Type                              | Description                                                                 |
 |---------------------------|-----------------------------------|-----------------------------------------------------------------------------|
@@ -181,11 +181,11 @@ These fields matter for an app whose wallets live in Turnkey (co-signed or self-
 | `openCosignModal`         | `() => void`                      | Opens the approval prompt. It opens by itself when a request arrives.       |
 | `setCosignNextStep`       | `(next: string \| null) => void`  | Names the approval a flow asks for next (a ramp's swap after its approve): the prompt stays open after a sent transaction and shows the next request when it arrives, instead of closing. |
 | `confirmations`           | `PendingConfirmation[]`           | Signing calls waiting for the user. The provider shows the first one in `<ConfirmModal>`, unless a Pollar modal that shows the transaction answers it in its own view. |
-| `recovery`                | `RecoveryState \| null`           | The recovery state of the user's Turnkey wallet: whether it has a way back in without this device, and the methods it has. `null` until read, or for a session without a Turnkey wallet. |
+| `recovery`                | `RecoveryState \| null`           | The recovery state of the user's co-signed or self-custody wallet: whether it has a way back in without this device, and the methods it has. `null` until read, or for a session without a co-signed or self-custody wallet. |
 | `recoveryLocked`          | `boolean`                         | `true` while the wallet has no recovery method. It signs nothing but its own setup and on-ramps until it has one; the wallet menu shows the lock and the receive modal hides the address. |
 | `refreshRecovery`         | `() => void`                      | Reads the recovery state again (after a method changed elsewhere).          |
 | `openRecoveryModal`       | `() => void`                      | Opens `<RecoveryModal>`: passkeys, email, devices and the phrase export.    |
-| `custodyMigration`        | `CustodyMigrationState \| null`   | Whether the user's wallet, one Pollar custodies, has to move to this device because the app keeps its wallets in Turnkey. While `required`, the provider shows `<CustodyMigrationModal>` after login, before anything else. `null` until read. |
+| `custodyMigration`        | `CustodyMigrationState \| null`   | Whether the user's wallet, one Pollar custodies, has to move to this device because the app keeps its wallets co-signed or self-custody. While `required`, the provider shows `<CustodyMigrationModal>` after login, before anything else. `null` until read. |
 | `refreshCustodyMigration` | `() => void`                      | Reads the migration state again.                                            |
 
 Every co-signed transaction asks the user, wallet setup included (account creation, trustlines, a new chain): `<CosignModal>` opens for it. Each request is verified on the device before **Approve** is enabled. See [`useCosign()`](#usecosign) for a custom approval UI, and [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide) for the recovery flow.
@@ -474,7 +474,7 @@ Helpers exported alongside: `chainsOf(wallets, order?)`, `addressForChain(wallet
 
 ### `useCosign()`
 
-The user's side of a Turnkey wallet, for an app that renders its own approval UI instead of `<CosignModal>`. Subscribes to the client's co-sign store and loads the pending requests once on mount.
+The user's side of a co-signed or self-custody wallet, for an app that renders its own approval UI instead of `<CosignModal>`. Subscribes to the client's co-sign store and loads the pending requests once on mount.
 
 | Field          | Type                                                  | Description                                                   |
 |----------------|-------------------------------------------------------|---------------------------------------------------------------|
@@ -482,10 +482,10 @@ The user's side of a Turnkey wallet, for an app that renders its own approval UI
 | `lastResolved` | `CosignRequest \| undefined`                          | The last request that reached a final state.                  |
 | `loaded`       | `boolean`                                             | Whether the store has been read at least once.                |
 | `refresh`      | `() => Promise<void>`                                 | Re-read the pending requests.                                 |
-| `verify`       | `(r) => Promise<CosignVerification>`                  | The verification a UI shows before the user decides: what the transaction does and the `proposal` the device will relay to Turnkey. |
-| `approve`      | `(r) => Promise<CosignRequest>`                       | Verifies the request on the device and, when it checks out, proposes it to Turnkey; Pollar votes second. Call it from a user action. |
+| `verify`       | `(r) => Promise<CosignVerification>`                  | The verification a UI shows before the user decides: what the transaction does and the `proposal` the device will relay to the signing provider. |
+| `approve`      | `(r) => Promise<CosignRequest>`                       | Verifies the request on the device and, when it checks out, proposes it to the signing provider; Pollar votes second. Call it from a user action. |
 | `reject`       | `(r) => Promise<CosignRequest>`                       | Vote no. Closes the request on the server.                    |
-| `inspectQuorum`| `() => Promise<CosignQuorumReport>`                   | Reads the wallet from Turnkey with the device key and checks it is the quorum its custody promises (2-of-2 co-signed, 1-of-1 self-custody) with this device registered. |
+| `inspectQuorum`| `() => Promise<CosignQuorumReport>`                   | Reads the wallet from the signing provider with the device key and checks it is the quorum its custody promises (2-of-2 co-signed, 1-of-1 self-custody) with this device registered. |
 | `devices` / `revokeDevice` | see `@pollar/core`                        | The user's enrolled devices; revoke one (`force` to revoke this one). |
 | `switchCustody`| `(to: CosignCustody) => Promise<CosignQuorumReport>`  | Moves the wallet between co-signed and self-custody. Only an app whose custody mode leaves the choice to the user allows it (`SDK_COSIGN_CUSTODY_SWITCH_NOT_ALLOWED` otherwise). |
 
@@ -685,7 +685,7 @@ import { BridgeModal } from '@pollar/react';
 
 ### `<CosignModal>`
 
-The approval prompt of a Turnkey wallet. It verifies each request on the device before enabling **Approve**, so the user only confirms a transaction the device checked itself. Every co-signed request opens it, wallet setup included. The provider opens it by itself when a request arrives; render it yourself only to control placement.
+The approval prompt of a co-signed or self-custody wallet. It verifies each request on the device before enabling **Approve**, so the user only confirms a transaction the device checked itself. Every co-signed request opens it, wallet setup included. The provider opens it by itself when a request arrives; render it yourself only to control placement.
 
 ```tsx
 import { CosignModal } from '@pollar/react';
@@ -702,7 +702,7 @@ import { CosignModal } from '@pollar/react';
 
 ### `<RecoveryModal>`
 
-The recovery methods of the user's Turnkey wallet: add or remove a passkey, confirm an email with a code Turnkey sends, approve or reject a device that asks to join, recover this device with a passkey or an email code, and export the recovery phrase. The methods go straight to Turnkey from the device; Pollar never sets or confirms them. The provider mounts it for `openRecoveryModal()`, after a custody migration, and from the wallet menu while `recoveryLocked`.
+The recovery methods of the user's co-signed or self-custody wallet: add or remove a passkey, confirm an email with a code the signing provider sends, approve or reject a device that asks to join, recover this device with a passkey or an email code, and export the recovery phrase. The methods go straight to the signing provider from the device; Pollar never sets or confirms them. The provider mounts it for `openRecoveryModal()`, after a custody migration, and from the wallet menu while `recoveryLocked`.
 
 ```tsx
 import { RecoveryModal } from '@pollar/react';
@@ -720,7 +720,7 @@ See [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-
 
 ### `<CustodyMigrationModal>`
 
-Moves the user's custodial wallets to a Turnkey wallet on this device, for an app that keeps its wallets in Turnkey. The provider opens it after login while `custodyMigration.required`, before anything else; the user can leave it for later. A wallet that cannot move yet lists the reasons (`SDK_CUSTODY_MIGRATION_BLOCKED`).
+Moves the user's custodial wallets to a co-signed or self-custody wallet on this device, for an app that keeps its wallets co-signed or self-custody. The provider opens it after login while `custodyMigration.required`, before anything else; the user can leave it for later. A wallet that cannot move yet lists the reasons (`SDK_CUSTODY_MIGRATION_BLOCKED`).
 
 | Prop      | Type                     | Description                                                            |
 |-----------|--------------------------|------------------------------------------------------------------------|
@@ -809,7 +809,7 @@ Other required props: `SendModalTemplateProps.onMax` / `onPaste`, `SwapModalTemp
 >
 > Styling helpers: `buildModalCssVars(theme, accentColor, overrides?, variant?)`, `modalChrome(styles)`, `readableTextOn(background)` and the `ModalStyleOverrides` type (`backgroundColor`, `textColor`, `buttonColor`, `modalBorderRadius`, `buttonBorderRadius`). The CSS variables they feed are listed in [Theming](https://docs.pollar.xyz/docs/sdk-reference/theming).
 >
-> Passkeys: `browserPasskeyCeremony` and `browserPasskeySigner` are the WebAuthn implementations the provider installs on the client for smart wallets, and `browserRecoveryPasskey` the one it installs for Turnkey wallet recovery (`recoveryPasskey`). Export them to a client you build yourself.
+> Passkeys: `browserPasskeyCeremony` and `browserPasskeySigner` are the WebAuthn implementations the provider installs on the client for smart wallets, and `browserRecoveryPasskey` the one it installs for co-signed or self-custody wallet recovery (`recoveryPasskey`). Export them to a client you build yourself.
 
 Import the corresponding `*Props` type for full type safety:
 

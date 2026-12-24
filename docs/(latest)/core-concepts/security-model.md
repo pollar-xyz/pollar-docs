@@ -10,13 +10,13 @@ This page explains who holds the key of each kind of wallet, where Pollar-manage
 
 | Model | Who holds the key | Where it applies |
 |---|---|---|
-| **Pollar-managed** | Pollar's wallet services, encrypted at rest | Test mode wallets, and live wallets created before the app moved to Turnkey |
-| **Co-signed (Turnkey 2-of-2)** | A Turnkey enclave; every signature needs the user's device and Pollar's vote. See [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) | Live |
-| **Self-custody (Turnkey 1-of-1)** | A Turnkey enclave; the user's device alone signs. Pollar cannot move, freeze or recover the funds | Live |
+| **Pollar-managed** | Pollar's wallet services, encrypted at rest | Test mode wallets, and live wallets created before the app moved to co-signed or self-custody wallets |
+| **Co-signed (2-of-2)** | A secure enclave; every signature needs the user's device and Pollar's vote. See [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) | Live |
+| **Self-custody (1-of-1)** | A secure enclave; the user's device alone signs. Pollar cannot move, freeze or recover the funds | Live |
 | **External wallet** | The user's own wallet (Freighter, a Solana wallet, your own adapter). Pollar never sees the key | Any network |
 | **Smart wallet (passkey)** | A Soroban contract account whose signer is the user's passkey. See [Smart Wallets](https://docs.pollar.xyz/docs/smart-wallets/overview) | Stellar |
 
-On Live, every wallet Pollar creates for a user is a Turnkey wallet: Pollar does not custody end-user funds there, and the dashboard does not offer Pollar custody on a live app.
+On Live, every wallet Pollar creates for a user is a co-signed or self-custody wallet: Pollar does not custody end-user funds there, and the dashboard does not offer Pollar custody on a live app.
 
 ---
 
@@ -56,7 +56,7 @@ On top of that, Pollar sponsors only what the app's **Sponsored fees** settings 
 
 A fee-bump transaction has two layers: an inner transaction signed by the user's key and an outer wrapper signed by the sponsor. The outer signature only authorizes paying the fee; it has no authority over the inner transaction's operations. Moving a user's funds needs a `payment` or `pathPayment` inside the inner transaction, signed by the user's own key, which the sponsor key cannot produce.
 
-For a Pollar-managed wallet, Pollar's wallet service does hold the user's key, which is why it signs only what the user's session asks for and only after the policy above. For a Turnkey or external wallet, it holds no key that can sign the inner transaction.
+For a Pollar-managed wallet, Pollar's wallet service does hold the user's key, which is why it signs only what the user's session asks for and only after the policy above. For a co-signed, self-custody or external wallet, it holds no key that can sign the inner transaction.
 
 ---
 
@@ -76,7 +76,7 @@ For a Pollar-managed wallet, Pollar's wallet service does hold the user's key, w
 | Vector | Risk | Mitigation |
 |---|---|---|
 | Database compromised | Key exposure | Only AES-256-GCM ciphertext is stored; the master key is not in the database |
-| Pollar server compromised | Transactions on Pollar-managed wallets | The wallet services are internal and HMAC-authenticated, and the per-transaction policy blocks signer changes and unapproved merges. Turnkey wallets need the user's device |
+| Pollar server compromised | Transactions on Pollar-managed wallets | The wallet services are internal and HMAC-authenticated, and the per-transaction policy blocks signer changes and unapproved merges. Co-signed and self-custody wallets need the user's device |
 | Webhook or server call spoofing | Unauthorized wallet activations | Server API calls need a SECRET key |
 | Client-side bypass | SDK manipulated to skip policies | Policy enforcement is server-side |
-| Device loss (Turnkey wallets) | The device key is gone | Recovery with a passkey, an email code or another enrolled device, added by the user directly with Turnkey |
+| Device loss (co-signed and self-custody wallets) | The device key is gone | Recovery with a passkey, an email code or another enrolled device, added by the user directly with the signing provider |

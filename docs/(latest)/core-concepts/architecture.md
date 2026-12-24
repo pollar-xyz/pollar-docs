@@ -20,7 +20,7 @@ flowchart TD
 
     E("Stellar, Solana, Polygon\nTest mode and Live"):::external
     F("Wallet services\nPollar-managed keys, encrypted"):::infra
-    T("Turnkey\nUser-held keys"):::infra
+    T("Signing provider\nUser-held keys"):::infra
     G("PostgreSQL\nApps, users, transaction history"):::infra
 
     A -->|"calls"| B
@@ -44,7 +44,7 @@ flowchart TD
 | **Pollar Server** | Hosted by Pollar at `sdk.api.pollar.xyz` (SDK API) and `server.api.pollar.xyz` (Server API) | Nothing: you call it through the SDK or the REST API |
 | **Dashboard** | Hosted by Pollar at `dashboard.pollar.xyz` | Configure your app: chains, custody, funding, sponsorship, ramps, billing |
 
-Behind the server, Pollar's wallet services hold the encrypted keys of Pollar-managed wallets, one service per chain and network. Turnkey holds the keys of co-signed and self-custody wallets, which only the user's device can propose a signature for. See [Security Model](https://docs.pollar.xyz/docs/core-concepts/security-model).
+Behind the server, Pollar's wallet services hold the encrypted keys of Pollar-managed wallets, one service per chain and network. Secure enclaves at a signing provider hold the keys of co-signed and self-custody wallets, which only the user's device can propose a signature for. See [Security Model](https://docs.pollar.xyz/docs/core-concepts/security-model).
 
 ---
 
@@ -99,7 +99,7 @@ sequenceDiagram
     participant App as Your App
     participant SDK as Pollar SDK
     participant Server as Pollar Server
-    participant Keys as Wallet service or Turnkey
+    participant Keys as Wallet service or signing provider
     participant Chain as Stellar
 
     App->>SDK: login({ provider: 'google' })
@@ -112,7 +112,7 @@ sequenceDiagram
     SDK-->>App: wallet ready (provisioning cleared)
 ```
 
-Provisioning runs after the login returns: until the account exists on-chain the wallet reports `provisioning: 'CREATING'` and a send answers `SDK_WALLET_NOT_READY`. On a Turnkey wallet the account creation is a request the user approves. An app can also create wallets on demand (`createWallet()`, `POST /v3/wallet/provision`) or never; see [Wallet Creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation). For the deferred funding flow see [Funding Modes](https://docs.pollar.xyz/docs/core-concepts/funding-modes).
+Provisioning runs after the login returns: until the account exists on-chain the wallet reports `provisioning: 'CREATING'` and a send answers `SDK_WALLET_NOT_READY`. On a co-signed or self-custody wallet the account creation is a request the user approves. An app can also create wallets on demand (`createWallet()`, `POST /v3/wallet/provision`) or never; see [Wallet Creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation). For the deferred funding flow see [Funding Modes](https://docs.pollar.xyz/docs/core-concepts/funding-modes).
 
 ---
 
@@ -122,7 +122,7 @@ Provisioning runs after the login returns: until the account exists on-chain the
 | --- | --- | --- |
 | Transaction history | Pollar PostgreSQL (`tx_records`) | Indefinite |
 | Pollar-managed private keys | Wallet service databases, AES-256-GCM encrypted | Per key lifecycle |
-| Co-signed and self-custody keys | Turnkey enclaves | Per wallet lifecycle |
+| Co-signed and self-custody keys | Secure enclaves | Per wallet lifecycle |
 | App configuration | Pollar PostgreSQL | Per app lifecycle |
 
 Pollar records every transaction it builds, signs, sponsors or submits for your app, on every chain, and serves history from those records. It does not index the whole blockchain. For details see [Transaction History](https://docs.pollar.xyz/docs/core-concepts/transaction-history).

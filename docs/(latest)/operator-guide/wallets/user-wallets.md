@@ -25,7 +25,7 @@ Every wallet of your app, on every chain. A user has one wallet per enabled chai
 | **Public key** | The wallet's address with copy and explorer links (stellar.expert for Stellar, Solscan for Solana, devnet on a Test mode app, Polygonscan for Polygon, Amoy in Test mode), and its type: **SDK User**, or the application wallet's role (for example "Funding wallet"). A user's wallet also links to its account in [Accounts](https://docs.pollar.xyz/docs/operator-guide/users/accounts). |
 | **User** | The user's name or email |
 | **Network** | Stellar, Solana or Polygon. A **Rail** badge marks a rail wallet (below). |
-| **Custody** | **Custodial**, **Co-signed (Turnkey)**, **External** (the user's own wallet) or **Smart wallet** (passkey) |
+| **Custody** | **Custodial**, **Co-signed**, **External** (the user's own wallet) or **Smart wallet** (passkey) |
 | **Status** | Stellar: **Active** (the account exists on-chain), **Not funded**, or **Lost** (no record on Stellar; contact support@pollar.xyz). Solana and Polygon: **Active** (holds native gas), **Sponsored** (empty, but the app sponsors its transfers) or **No gas** |
 | **Tokens** | Stellar: the trustlines of the enabled assets and their state. Solana and Polygon: how many tokens the app enables on that chain (a wallet there needs nothing enabled to hold them) |
 | **Balance** | Stellar: the XLM balance. Solana and Polygon: the native coin, then the balance of each enabled token |

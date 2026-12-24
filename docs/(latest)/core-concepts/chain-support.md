@@ -16,11 +16,11 @@ Legend: **Yes** = works today on that chain. **n/a** = the chain has no such con
 
 | Feature | Stellar | Solana | Polygon | Where |
 |---|:---:|:---:|:---:|---|
-| Social / email login creates a wallet (Pollar-managed in Test mode, Turnkey on Live) | Yes | Yes | Yes | `@pollar/core` `login()`; one wallet per chain in `getWallets()` |
+| Social / email login creates a wallet (Pollar-managed in Test mode, co-signed or self-custody on Live) | Yes | Yes | Yes | `@pollar/core` `login()`; one wallet per chain in `getWallets()` |
 | Sign in with the user's own wallet | Yes (SEP-10: Freighter, Albedo, Stellar Wallets Kit) | Yes (Sign In With Solana: Phantom, Solflare, Backpack) | No | [Wallet Adapters](https://docs.pollar.xyz/docs/sdk-reference/wallet-adapters) |
 | Passkey smart wallets (C-address) | Yes | n/a | n/a | [Smart Wallets](https://docs.pollar.xyz/docs/smart-wallets/overview) |
-| Turnkey wallets: co-signed 2-of-2 or self-custody 1-of-1 (Live) | Yes | Yes | Yes | [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) |
-| Wallet recovery (passkey, email code, another device) | Yes | Yes | Yes | same; one Turnkey wallet holds every chain |
+| Co-signed 2-of-2 or self-custody 1-of-1 wallets (Live) | Yes | Yes | Yes | [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) |
+| Wallet recovery (passkey, email code, another device) | Yes | Yes | Yes | same; one co-signed or self-custody wallet holds every chain |
 | Wallet creation timing (at login / on demand / never) | Yes | Yes | Yes | [Wallets > Settings](https://docs.pollar.xyz/docs/operator-guide/wallets/settings) |
 | Wallet-less sessions (authentication only) | Yes | Yes | Yes | [Wallet Creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation) |
 | Starting balance for new wallets | Yes (XLM, Immediate / Deferred) | Yes (SOL above the rent-exempt floor) | Yes (POL, from the Polygon GAS wallet) | [Starting balance](https://docs.pollar.xyz/docs/operator-guide/wallets/account-funding) |
@@ -79,7 +79,7 @@ Hedera runs on Test mode only (Hedera testnet); a Live app cannot enable it yet.
 
 | Feature | Hedera | Where |
 |---|:---:|---|
-| Social / email login creates a wallet | Yes, Pollar-managed only (no Turnkey, no own-wallet sign-in) | `@pollar/core` `login()`; the wallet is in `getWallets()` with `chain: 'HEDERA'` |
+| Social / email login creates a wallet | Yes, Pollar-managed only (no co-signed or self-custody wallets, no own-wallet sign-in) | `@pollar/core` `login()`; the wallet is in `getWallets()` with `chain: 'HEDERA'` |
 | Wallet address | The account id, `0.0.N`. EVM wallets (MetaMask) send to its EVM address instead: `hederaEvmAddress()`, also shown in `<ReceiveModal>` | `getWallets()` |
 | Native balance | HBAR (8 decimals) | `refreshBalance()`, `<WalletBalanceModal>` |
 | Token balances and per-app token catalog | HTS tokens, by token id (`0.0.N`) | [Tokens](https://docs.pollar.xyz/docs/operator-guide/wallets/tokens-trustlines) |
@@ -103,7 +103,7 @@ Sending from MetaMask: add Hedera testnet (chain id 296, RPC `https://testnet.ha
 A Solana-enabled app gets the whole wallet lifecycle without any Solana-specific code in the client:
 
 - **Login.** Email, Google or GitHub gives the user a Pollar-managed Solana wallet at sign-in, with no seed phrase. A user who already has Phantom, Solflare or Backpack signs in with **Sign In With Solana** through `@pollar/solana-wallet-standard-adapter`, the Solana counterpart of the Stellar Wallets Kit adapter.
-- **Custody.** In Test mode, managed keys live in Pollar's Solana wallet service, encrypted at rest. On Live, the Solana account lives in the user's Turnkey wallet, **co-signed** (a 2-of-2 vote between the user's device and Pollar) or **self-custody**, and the device verifies the serialized transaction (including a Solana CCTP burn) before it signs. A custodial Solana wallet that moves to Turnkey gets a new address, and its funds move with it.
+- **Custody.** In Test mode, managed keys live in Pollar's Solana wallet service, encrypted at rest. On Live, the Solana account lives in the user's co-signed or self-custody wallet, **co-signed** (a 2-of-2 vote between the user's device and Pollar) or **self-custody**, and the device verifies the serialized transaction (including a Solana CCTP burn) before it signs. A custodial Solana wallet that moves to a co-signed or self-custody wallet gets a new address, and its funds move with it.
 - **Funding.** Solana has no sponsored reserve, so the app's **Solana GAS wallet** (or Pollar's pool, on an [app on credits](https://docs.pollar.xyz/docs/core-concepts/credits)) sends each new wallet its starting SOL (0, or at least the platform floor that keeps the account above the rent-exempt minimum) and tops it up whenever it falls below the floor.
 - **Payments.** `sendPayment({ chain: 'SOLANA', destination, amount, mint? })` sends SOL or any SPL token. Amounts are integer base units (lamports, or the mint's smallest unit). When the token is marked **sponsor transfers**, the GAS wallet is the fee payer and the recipient's associated token account is created in the same transaction.
 - **History.** Every Solana transaction lands in the same history as Stellar ones, with its own reconcile job and explorer link; the dashboard's Monitoring shows the fee in lamports.
@@ -144,5 +144,5 @@ Two Solana facts the client has to respect:
 
 - [Wallets > Settings](https://docs.pollar.xyz/docs/operator-guide/wallets/settings): enable chains, custody and signature confirmation
 - [Sponsored fees](https://docs.pollar.xyz/docs/operator-guide/wallets/sponsorship): who pays the fee on each chain
-- [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets): Turnkey wallets on Stellar, Solana and Polygon
+- [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets): co-signed and self-custody wallets on Stellar, Solana and Polygon
 - [Wallet Adapters](https://docs.pollar.xyz/docs/sdk-reference/wallet-adapters): Stellar Wallets Kit and Solana Wallet Standard adapters

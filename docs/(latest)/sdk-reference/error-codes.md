@@ -75,7 +75,7 @@ Auth flow error codes (surfaced on the `error` `AuthState`) are exported as `AUT
 
 - `transactionErrorMessage(code, details?)`: the text for a transaction failure, from the code or the on-chain result code.
 - `appUnavailableMessage(err)`: the text for `SDK_CREDITS_INSUFFICIENT` / `SDK_BILLING_OVERDUE`, an error the user cannot fix and the app must; `null` for any other error.
-- `cosignRefusalMessage(err)`: the text for `SDK_COSIGN_TURNKEY_REJECTED`, with the wallet provider's own reason when it gave one; `null` for any other error.
+- `cosignRefusalMessage(err)`: the text for `SDK_COSIGN_SIGNER_REJECTED`, with the wallet provider's own reason when it gave one; `null` for any other error.
 
 ---
 
@@ -136,31 +136,31 @@ Apps on credits pay Pollar per use (see [Credits](https://docs.pollar.xyz/docs/c
 | `SDK_WALLET_NOT_READY` (409)       | The wallet's Stellar account is still being created         | Retry in a few seconds; `walletNotReadyReason()` gives the text to show |
 | `SDK_WALLET_REQUIRED` (409)        | The user has no wallet yet (app with on-demand or no wallet creation) | Call `createWallet()`, or hide the feature. See [Wallet Creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation) |
 | `SDK_WALLET_PROVISIONING_DISABLED` (403) | The app's wallet creation is set to Never           | Change it in the dashboard, or do not offer wallet features |
-| `SDK_WALLET_PROVISIONING_UNSUPPORTED` (409) | The user signed in with a passkey, or with their own wallet in an app whose wallets Pollar custodies; there is no wallet to create | Use the wallet the user signed in with, or switch the app's custody to Turnkey |
+| `SDK_WALLET_PROVISIONING_UNSUPPORTED` (409) | The user signed in with a passkey, or with their own wallet in an app whose wallets Pollar custodies; there is no wallet to create | Use the wallet the user signed in with, or switch the app's custody to co-signed or self-custody |
 | `SDK_USER_WALLET_MISMATCH` (409)   | The address does not belong to this user                     | Use the session's own wallet                                |
 
 ---
 
-## Co-signed and self-custody wallets (Turnkey)
+## Co-signed and self-custody wallets
 
-Apps whose wallets live in Turnkey (see [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets)). A signing call that needs the user's vote is not an error: it answers **202 `SDK_COSIGN_PENDING`** and the SDK reports `status: 'cosign_pending'`.
+Apps whose wallets are co-signed or self-custody (see [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets)). A signing call that needs the user's vote is not an error: it answers **202 `SDK_COSIGN_PENDING`** and the SDK reports `status: 'cosign_pending'`.
 
 | Code                               | Description                                                  | Resolution                                                  |
 | ---------------------------------- | ----------------------------------------------------------- | ---------------------------------------------------------- |
-| `SDK_UPGRADE_REQUIRED` (409)       | The app creates Turnkey wallets and this SDK did not send the device key | Upgrade `@pollar/core` to 0.12.0 or later |
+| `SDK_UPGRADE_REQUIRED` (409)       | The app creates co-signed and self-custody wallets and this SDK did not send the device key | Upgrade `@pollar/core` to 0.12.0 or later |
 | `SDK_COSIGN_NOT_CONFIGURED` (503)  | Co-signing is not available in the app's environment       | Contact Pollar                                              |
 | `SDK_COSIGN_REQUEST_NOT_FOUND` (404) | No request with that id or fingerprint belongs to this user | Refresh `pollar.cosign.pending()`                        |
 | `SDK_COSIGN_REQUEST_NOT_PENDING` (409) | The request already reached a final state (approved, rejected, expired) | Read it with `?sync=1` to see the outcome       |
 | `SDK_COSIGN_DEVICE_NOT_ENROLLED` (403) | The key that stamped the vote is not one of the user's devices | Approve this device from an enrolled one, or recover it with a passkey or email code |
-| `SDK_COSIGN_PROPOSAL_MISMATCH` (409) | The Turnkey request the device proposed does not match the transaction Pollar holds | Refresh the request and approve again |
-| `SDK_COSIGN_TURNKEY_REJECTED` (502) | Turnkey refused the request; `body.message` carries its reason | Show `cosignRefusalMessage(err)`; retry in a moment |
-| `SDK_COSIGN_UPSTREAM_ERROR` (502)  | Turnkey or the co-signing service failed                    | Retry; the request stays pending until its 24 hour window closes |
-| `SDK_COSIGN_USER_REQUIRED` (409)   | A server-side call tried to sign for a Turnkey wallet; only the user's device can vote | Run the operation from the SDK |
+| `SDK_COSIGN_PROPOSAL_MISMATCH` (409) | The signing request the device proposed does not match the transaction Pollar holds | Refresh the request and approve again |
+| `SDK_COSIGN_SIGNER_REJECTED` (502) | The signing provider refused the request; `body.message` carries its reason | Show `cosignRefusalMessage(err)`; retry in a moment |
+| `SDK_COSIGN_UPSTREAM_ERROR` (502)  | The signing provider or the co-signing service failed                    | Retry; the request stays pending until its 24 hour window closes |
+| `SDK_COSIGN_USER_REQUIRED` (409)   | A server-side call tried to sign for a co-signed or self-custody wallet; only the user's device can vote | Run the operation from the SDK |
 | `SDK_COSIGN_CUSTODY_SWITCH_NOT_ALLOWED` (403) | The app does not let the user move the wallet between co-signed and self-custody | Nothing to do on the client |
 | `SDK_COSIGN_CUSTODY_SWITCH_PENDING` (409) | Requests are still pending on the wallet | Finish or reject them, then switch |
 | `SDK_COSIGN_CUSTODY_STEP_MISMATCH` (409) | The custody step sent is not the one the server expects next | Read the next step again and resend |
-| `SDK_WALLET_RECOVERY_REQUIRED` (409) | The Turnkey wallet has no recovery method; it signs nothing but its own setup and on-ramps until it has one | Open the recovery flow (`openRecoveryModal()`); see [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide) |
-| `SDK_CUSTODY_MIGRATION_NOT_AVAILABLE` (409) | The wallet has nothing to move to Turnkey | Nothing to do |
+| `SDK_WALLET_RECOVERY_REQUIRED` (409) | The co-signed or self-custody wallet has no recovery method; it signs nothing but its own setup and on-ramps until it has one | Open the recovery flow (`openRecoveryModal()`); see [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide) |
+| `SDK_CUSTODY_MIGRATION_NOT_AVAILABLE` (409) | The wallet has nothing to move | Nothing to do |
 | `SDK_CUSTODY_MIGRATION_BLOCKED` (409) | Something still points at the old wallet; `body.reasons` lists what | Wait for what is pending, then move |
 | `SDK_COSIGN_VERIFICATION_FAILED`   | SDK only: the payload differs from the one shown; the device rejected the request | Report it to Pollar with the verification report |
 | `SDK_COSIGN_NO_SIGNATURE`          | SDK only: an approved request carries no signature          | Retry the operation                                         |

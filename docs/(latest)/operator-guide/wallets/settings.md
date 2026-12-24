@@ -47,17 +47,17 @@ Who holds the key of the wallets created from now on. Wallets that already exist
 | Mode | What happens | Offered on |
 | --- | --- | --- |
 | **Pollar** | Pollar keeps the encrypted key and signs on behalf of the user. | Test mode only |
-| **Co-signed with Turnkey (2-of-2)** | Each user gets a Turnkey sub-organization where their device and Pollar must both approve every signature. Neither side can move funds alone, and the user can export the wallet without Pollar. | Test mode and Live |
-| **Self-custody with Turnkey (1-of-1)** | Each user gets a Turnkey sub-organization where only their device signs. Pollar cannot move, freeze or recover the funds: it only relays the signatures and decides which fees to sponsor. A user who loses every recovery method loses the wallet. | Test mode and Live |
+| **Co-signed (2-of-2)** | Each user gets a sub-organization at the signing provider where their device and Pollar must both approve every signature. Neither side can move funds alone, and the user can export the wallet without Pollar. | Test mode and Live |
+| **Self-custody (1-of-1)** | Each user gets a sub-organization at the signing provider where only their device signs. Pollar cannot move, freeze or recover the funds: it only relays the signatures and decides which fees to sponsor. A user who loses every recovery method loses the wallet. | Test mode and Live |
 
 - **Pollar custody is not offered on Live.** A live app that still has it keeps it until it picks another mode, and once it does it cannot come back.
 - **Letting each user choose** is not offered either. An app that still has it sees it as its current mode and can only leave it.
-- On a **Test mode** app the Turnkey modes can be saved, but its wallets stay in Pollar custody unless Pollar has enabled Turnkey wallets in Test mode. The card says so.
-- The Turnkey modes need an SDK that registers the device key and shows the approval prompt (`@pollar/core` 0.12.0 or later). Users on an older SDK cannot create a wallet until they upgrade.
+- On a **Test mode** app the co-signed and self-custody modes can be saved, but its wallets stay in Pollar custody unless Pollar has enabled co-signed and self-custody wallets in Test mode. The card says so.
+- The co-signed and self-custody modes need an SDK that registers the device key and shows the approval prompt (`@pollar/core` 0.12.0 or later). Users on an older SDK cannot create a wallet until they upgrade.
 
 See [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) for how the votes work, how users set up recovery, and what the device checks before it signs.
 
-External wallets are not set here. To let users sign in with a wallet they already have (Freighter, Albedo, xBull, Lobstr, or a Solana wallet), register adapters on the SDK. See [Wallet Adapters](https://docs.pollar.xyz/docs/sdk-reference/wallet-adapters). With a Turnkey mode, a user who signs in that way also gets a Turnkey wallet on every other chain the app serves; see [Users who sign in with their own wallet](https://docs.pollar.xyz/docs/core-concepts/wallet-creation#users-who-sign-in-with-their-own-wallet).
+External wallets are not set here. To let users sign in with a wallet they already have (Freighter, Albedo, xBull, Lobstr, or a Solana wallet), register adapters on the SDK. See [Wallet Adapters](https://docs.pollar.xyz/docs/sdk-reference/wallet-adapters). With a co-signed or self-custody mode, a user who signs in that way also gets a co-signed or self-custody wallet on every other chain the app serves; see [Users who sign in with their own wallet](https://docs.pollar.xyz/docs/core-concepts/wallet-creation#users-who-sign-in-with-their-own-wallet).
 
 ---
 

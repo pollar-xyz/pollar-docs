@@ -20,11 +20,11 @@ Every app starts in Test mode. Going live is requested from the dashboard and ap
 
 - [ ] Added your production domain(s) in **Developers > Websites**
 
-- [ ] **Wallets > Settings > Wallet custody** set to **Co-signed with Turnkey (2-of-2)** or **Self-custody with Turnkey (1-of-1)**. Pollar custody is not available on Live. See [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets).
+- [ ] **Wallets > Settings > Wallet custody** set to **Co-signed (2-of-2)** or **Self-custody (1-of-1)**. Pollar custody is not available on Live. See [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets).
 
 - [ ] **Wallets > Settings > Signature confirmation** set to the policy you want (always ask, ask once for a window, or never ask). Ramp legs always ask.
 
-- [ ] Funding mode configured for your use case. In Deferred mode on Live, `POST /v3/wallets/fund` opens each Turnkey wallet's account creation and the user approves it in their next session (`202`). See [Funding Modes](https://docs.pollar.xyz/docs/core-concepts/funding-modes).
+- [ ] Funding mode configured for your use case. In Deferred mode on Live, `POST /v3/wallets/fund` opens each co-signed or self-custody wallet's account creation and the user approves it in their next session (`202`). See [Funding Modes](https://docs.pollar.xyz/docs/core-concepts/funding-modes).
 
 - [ ] At least one asset configured in **Wallets > Tokens**
 
@@ -87,13 +87,13 @@ Check which [billing model](https://docs.pollar.xyz/docs/core-concepts/credits) 
 
 ## SDK integration
 
-- [ ] `@pollar/core`, `@pollar/react` or `@pollar/react-native` **0.12.0 or later**: Turnkey wallets and the signature confirmation need it
+- [ ] `@pollar/core`, `@pollar/react` or `@pollar/react-native` **0.12.0 or later**: co-signed and self-custody wallets and the signature confirmation need it
 
 - [ ] `PollarProvider` uses the production publishable key (`client={{ apiKey: 'pub_mainnet_...' }}`)
 
 - [ ] A headless integration subscribes to `onConfirmationRequest()`; with a prompt due and nothing subscribed, signatures end with `SDK_CONFIRMATION_UNAVAILABLE`
 
-- [ ] Users can add a recovery method (a passkey, an email code or another device) before they receive funds: until they do, a Turnkey wallet signs only its own setup and answers `SDK_WALLET_RECOVERY_REQUIRED`. `@pollar/react` shows `<RecoveryModal>` for it
+- [ ] Users can add a recovery method (a passkey, an email code or another device) before they receive funds: until they do, a co-signed or self-custody wallet signs only its own setup and answers `SDK_WALLET_RECOVERY_REQUIRED`. `@pollar/react` shows `<RecoveryModal>` for it
 
 - [ ] No hardcoded testnet addresses or amounts
 

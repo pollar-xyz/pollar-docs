@@ -33,7 +33,7 @@ In the dashboard, for the app whose API key you use:
 | Wallet | How the entry is signed |
 | --- | --- |
 | Custodial (social or email login) | Pollar signs server-side, after checking the entry against the Signing rules allowlist and the validity window. |
-| Co-signed (Turnkey) | Same checks, then the user's device votes. It recomputes the entry's hash itself before approving, like any co-signed transaction. With `cosignManual`, the call resolves to `cosign_pending` and your app votes through `pollar.cosign`. |
+| Co-signed | Same checks, then the user's device votes. It recomputes the entry's hash itself before approving, like any co-signed transaction. With `cosignManual`, the call resolves to `cosign_pending` and your app votes through `pollar.cosign`. |
 | External (Freighter, Albedo and other adapters) | The wallet signs the entry itself, and the user approves it there. The allowlist does not apply. |
 | Passkey smart account (C-address) | Not supported by this flow. |
 

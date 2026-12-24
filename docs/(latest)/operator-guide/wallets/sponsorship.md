@@ -46,7 +46,7 @@ Solana has no fee bumps, trustlines or reserves, so its tab is smaller: one wall
 | **Solana fees** | The app's Solana GAS wallet. If the app has none yet, the card offers **Create Solana wallet**. It pays the fee of every sponsored Solana transfer as the transaction's **fee payer**, and Pollar tops every user wallet up from it, so a wallet that sends unsponsored transfers can still sign. While it holds no SOL, no user of this app can sign on Solana |
 | **Top-up policy** | Each user wallet is topped up with a fixed amount of SOL whenever it falls below the floor. The floor also keeps every wallet above Solana's rent-exempt minimum, below which the network deletes the account. Both numbers are set platform-wide by Pollar |
 | **Swap sponsorship** | Solana swaps follow the Stellar tab's [Swap sponsorship](#swap-sponsorship): a swap on Jupiter or Titan is sponsored when that venue is picked there, and the GAS wallet is its fee payer. It also pays the rent of the user's token account for the token bought, when the user has none yet |
-| **Token transfer sponsorship** | Per enabled token (plus the native SOL row): when on, the GAS wallet is the fee payer of the user's transfers of that token and pays the rent of the recipient's token account. Two extra switches extend it to **external and self-custody wallets** (the user signs in Phantom, or with their Turnkey self-custody wallet, and the app pays the fee) and to **co-signed wallets** (Turnkey 2-of-2) |
+| **Token transfer sponsorship** | Per enabled token (plus the native SOL row): when on, the GAS wallet is the fee payer of the user's transfers of that token and pays the rent of the recipient's token account. Two extra switches extend it to **external and self-custody wallets** (the user signs in Phantom, or with their self-custody wallet, and the app pays the fee) and to **co-signed wallets** (2-of-2) |
 
 Everything below this section is about Stellar: fee bumps, sponsored reserves, swap and contract sponsorship, and signer rotation.
 
@@ -111,7 +111,7 @@ Not sponsored by a fee bump:
 
 ## Settings
 
-Each card has an **Include external and self-custody wallets** sub-option. It extends the card to wallets Pollar does not control: external wallets (Freighter, your own adapter) and Turnkey self-custody wallets, whose signatures Pollar cannot refuse. It appears once the card sponsors something (the toggle is on, or a venue, rule or token is selected), since before that there is nothing to extend.
+Each card has an **Include external and self-custody wallets** sub-option. It extends the card to wallets Pollar does not control: external wallets (Freighter, your own adapter) and self-custody wallets, whose signatures Pollar cannot refuse. It appears once the card sponsors something (the toggle is on, or a venue, rule or token is selected), since before that there is nothing to extend.
 
 ### Trustline sponsorship
 

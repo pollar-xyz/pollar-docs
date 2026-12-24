@@ -124,9 +124,9 @@ Apps in co-signed custody (see [Co-signed Wallets](https://docs.pollar.xyz/docs/
 | `SDK_COSIGN_REQUEST_NOT_FOUND` (404) | No request with that id or fingerprint belongs to this user | Refresh `pollar.cosign.pending()`                        |
 | `SDK_COSIGN_REQUEST_NOT_PENDING` (409) | The request already reached a final state (approved, rejected, expired) | Read it with `?sync=1` to see the outcome       |
 | `SDK_COSIGN_DEVICE_NOT_ENROLLED` (403) | The key that stamped the vote is not one of the user's devices | Sign in on the device that created the wallet, or enroll this one from it |
-| `SDK_COSIGN_UPSTREAM_ERROR` (502)  | Turnkey or the co-signing service refused or failed         | Retry; the request stays pending until its 24 hour window closes |
+| `SDK_COSIGN_UPSTREAM_ERROR` (502)  | The signing provider or the co-signing service refused or failed         | Retry; the request stays pending until its 24 hour window closes |
 | `SDK_COSIGN_USER_REQUIRED` (409)   | A server-side call tried to sign for a co-signed wallet; only the user's device can vote | Run the operation from the SDK |
-| `SDK_COSIGN_VERIFICATION_FAILED`   | SDK only: the payload Turnkey holds differs from the one shown; the device rejected the request | Report it to Pollar with the verification report |
+| `SDK_COSIGN_VERIFICATION_FAILED`   | SDK only: the payload the signing provider holds differs from the one shown; the device rejected the request | Report it to Pollar with the verification report |
 | `SDK_CONFIRMATION_DECLINED`        | SDK only: the user declined the prompt shown under `confirmation: 'prompt'` | Nothing was signed; the user can retry |
 | `SDK_CONFIRMATION_UNAVAILABLE`     | SDK only: `confirmation: 'prompt'` with nothing rendering the prompt | Mount `PollarProvider` or subscribe with `onConfirmationRequest` |
 
@@ -239,7 +239,7 @@ Saving an allowlist row (dashboard or Server API) can also answer:
 | `SDK_RAMPS_KYC_REQUIRED`        | The provider needs KYC first — send the user to `kycUrl` |
 | `SDK_RAMPS_PROVIDER_NOT_CONFIGURED` | The ramp provider has no usable credentials for this app |
 | `SDK_RAMPS_ONCHAIN_SUBMIT_FAILED` | The network rejected the on-chain leg, so nothing moved. `details` carries the Stellar result code — `txInsufficientBalance` means the wallet has no XLM for the fee and the app does not sponsor this asset |
-| `SDK_RAMPS_ANCHOR_ERROR` / `SDK_RAMPS_BRIDGE_ERROR` / `SDK_RAMPS_ETHERFUSE_ERROR` | The provider failed upstream — retry in a moment |
+| `SDK_RAMPS_ANCHOR_ERROR` / `SDK_RAMPS_BRIDGE_ERROR` / `SDK_RAMPS_PROVIDER_ERROR` | The provider failed upstream — retry in a moment |
 | `SDK_RAMPS_BRIDGE_TESTNET_NOT_SETTLEABLE` | The route settles on mainnet only; on testnet it stops at the deposit instructions |
 
 ---

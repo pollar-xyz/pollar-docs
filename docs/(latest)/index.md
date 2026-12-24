@@ -33,7 +33,7 @@ These pages document `@pollar/*` **0.12**, SDK API v3 and Server API v3. The ref
 | [Wallet Creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation)         | At login, on demand, or never                           |
 | [Stellar Primitives](https://docs.pollar.xyz/docs/core-concepts/stellar-primitives)   | Fee-bumps, reserves, trustlines, SEP-10, SEP-24         |
 | [Security Model](https://docs.pollar.xyz/docs/core-concepts/security-model)           | Who holds each key, encryption at rest, signing policy  |
-| [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) | Turnkey wallets, approvals and recovery on Stellar, Solana and Polygon |
+| [Co-signed and Self-custody Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets) | co-signed and self-custody wallets, approvals and recovery on Stellar, Solana and Polygon |
 | [Ramps](https://docs.pollar.xyz/docs/core-concepts/ramps)                             | Fiat on/off-ramps as orders of provider, swap and bridge legs |
 | [Credits and Billing Models](https://docs.pollar.xyz/docs/core-concepts/credits)      | Paying for the chain with your own wallets or with credits |
 | [Transaction History](https://docs.pollar.xyz/docs/core-concepts/transaction-history) | Where history comes from, and pagination                |

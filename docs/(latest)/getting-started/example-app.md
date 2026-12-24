@@ -56,7 +56,6 @@ The Pollar pages need no variables: they use the demo keys, or the key you pass 
 | --- | --- |
 | `NEXT_PUBLIC_POLLAR_BASE_URL` | Points the SDK at another sdk-api (a local or self-hosted one). Empty uses `https://sdk.api.pollar.xyz` |
 | `NEXT_PUBLIC_TW_API_KEY` | The Trustless Work escrow page |
-| `ABROAD_API_KEY` | The Abroad ramp page (server-side only) |
 | `*_PASSCODE` | Unlocks the groups that are still in testing |
 
 ---

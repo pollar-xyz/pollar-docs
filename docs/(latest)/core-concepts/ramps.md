@@ -61,7 +61,7 @@ A leg that cannot finish stops the order with a `failure` naming the leg, whethe
 
 ## Rail wallets
 
-A route can pass through a chain the app does not show its users: a provider that settles on Polygon, bridged to Stellar, needs a wallet on Polygon for that leg. Pollar gives the user a **rail wallet** there. When a route needs one, the quote says so as a wallet step (`rampWalletStep`), and `runRampWalletStep(step)` or `setUpRampWallet(chain)` creates it with this device as its key, in the app's custody. A rail wallet in Turnkey signs only once it has a recovery method; a route waiting on that offers the recovery step first.
+A route can pass through a chain the app does not show its users: a provider that settles on Polygon, bridged to Stellar, needs a wallet on Polygon for that leg. Pollar gives the user a **rail wallet** there. When a route needs one, the quote says so as a wallet step (`rampWalletStep`), and `runRampWalletStep(step)` or `setUpRampWallet(chain)` creates it with this device as its key, in the app's custody. A co-signed or self-custody rail wallet signs only once it has a recovery method; a route waiting on that offers the recovery step first.
 
 Rail wallets show up under **Wallets > All wallets** with a Rail badge, next to the user's other wallets.
 

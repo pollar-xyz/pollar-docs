@@ -287,7 +287,7 @@ client.onConfirmationRequest((pending) => {
 
 ### Co-signed wallets
 
-**0.11.5 and 0.12.** Only for apps whose wallets are co-signed with Turnkey. The provider opens `<CosignModal>`, `<RecoveryModal>` and `<CustodyMigrationModal>` when needed. Code that drives the verification itself reads `proposal` from `client.cosign.verify(request)` instead of `turnkeyPayload`, and `cosignGroupOf`, `cosignStepKeyOf`, `stepInGroup` and `CosignGroup` are removed. See [Co-signed wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets).
+**0.11.5 and 0.12.** Only for apps whose wallets are co-signed. The provider opens `<CosignModal>`, `<RecoveryModal>` and `<CustodyMigrationModal>` when needed. Code that drives the verification itself reads `proposal` from `client.cosign.verify(request)` instead of `turnkeyPayload`, and `cosignGroupOf`, `cosignStepKeyOf`, `stepInGroup` and `CosignGroup` are removed. See [Co-signed wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets).
 
 ### Templates
 

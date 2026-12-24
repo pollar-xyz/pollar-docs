@@ -146,7 +146,7 @@ See [`useChains()`](#usechains) for the app's chain order and the primary chain,
 
 | Property           | Type                    | Description                                                                 |
 |--------------------|-------------------------|-----------------------------------------------------------------------------|
-| `cosign`           | `CosignState`           | `{ pending, lastResolved? }`: requests waiting for this device's vote (Turnkey co-signed wallets). |
+| `cosign`           | `CosignState`           | `{ pending, lastResolved? }`: requests waiting for this device's vote (co-signed wallets). |
 | `openCosignModal`  | `() => void`            | Opens the approval prompt of a co-signed wallet. It opens by itself when a request arrives. |
 | `confirmations`    | `PendingConfirmation[]` | Signing calls waiting for the user under `confirmation: 'prompt'`; the provider shows the first one in `<ConfirmModal>`. |
 
@@ -343,7 +343,7 @@ Helpers exported alongside: `chainsOf(wallets, order?)`, `addressForChain(wallet
 
 ### `useCosign()`
 
-The user's side of a Turnkey co-signed wallet, for an app that renders its own confirmation UI instead of `<CosignModal>`. Subscribes to the client's co-sign store and loads the pending requests once on mount.
+The user's side of a co-signed wallet, for an app that renders its own confirmation UI instead of `<CosignModal>`. Subscribes to the client's co-sign store and loads the pending requests once on mount.
 
 | Field          | Type                                                  | Description                                                   |
 |----------------|-------------------------------------------------------|---------------------------------------------------------------|
@@ -352,7 +352,7 @@ The user's side of a Turnkey co-signed wallet, for an app that renders its own c
 | `loaded`       | `boolean`                                             | Whether the store has been read at least once.                |
 | `refresh`      | `() => Promise<void>`                                 | Re-read the pending requests.                                 |
 | `verify`       | `(r) => Promise<CosignVerification>`                  | The verification a UI can show before the user decides.       |
-| `approve`      | `(r) => Promise<CosignRequest>`                       | Verify against Turnkey and, when it checks out, vote yes.     |
+| `approve`      | `(r) => Promise<CosignRequest>`                       | Verify against the signing provider and, when it checks out, vote yes.     |
 | `reject`       | `(r) => Promise<CosignRequest>`                       | Vote no. Final.                                               |
 | `inspectQuorum`| `() => Promise<CosignQuorumReport>`                   | Confirm the wallet is the promised 2-of-2 with this device registered. |
 | `devices` / `revokeDevice` | see `@pollar/core`                        | The user's enrolled devices; revoke one (`force` to revoke this one). |
@@ -525,7 +525,7 @@ Headless: the card methods on `PollarClient` ([Cards](https://docs.pollar.xyz/do
 
 ### `<CosignModal>`
 
-The approval prompt of a Turnkey co-signed wallet. It verifies each request against Turnkey before enabling **Approve**, so the user only confirms a transaction the device checked itself. The provider opens it by itself when a request arrives; render it yourself only to control placement.
+The approval prompt of a co-signed wallet. It verifies each request against the signing provider before enabling **Approve**, so the user only confirms a transaction the device checked itself. The provider opens it by itself when a request arrives; render it yourself only to control placement.
 
 ```tsx
 import { CosignModal } from '@pollar/react';

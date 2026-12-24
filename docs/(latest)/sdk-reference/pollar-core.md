@@ -35,7 +35,7 @@ const pollar = new PollarClient({
 | `baseUrl`        | `string`         | `'https://sdk.api.pollar.xyz'`   | Override the Pollar API base URL. Pass the origin only: the SDK appends `/v3`. Useful for self-hosted deployments. |
 | `confirmation`   | `'auto' \| 'prompt' \| { window: { seconds, maxUsd } }` | unset: the app's dashboard setting, which defaults to `'prompt'` | How a signing call treats the user, whatever the wallet's custody. Set, the stricter of this and the dashboard setting applies. A ramp leg always asks, except a provider's sign-in under `'auto'`. See [Confirmation policy](#confirmation-policy). |
 | `cosignManual`   | `boolean`        | `false`                          | Keep the raw `cosign_pending` outcome instead of letting the SDK settle co-sign requests: your app drives `client.cosign` itself. |
-| `cosignKeyManager` | `KeyManager`   | a second key manager under the `cosign` storage namespace | Where the device key of a Turnkey wallet lives. Pass your own to hold it in hardware-backed storage. |
+| `cosignKeyManager` | `KeyManager`   | a second key manager under the `cosign` storage namespace | Where the device key of a co-signed or self-custody wallet lives. Pass your own to hold it in hardware-backed storage. |
 | `recoveryPasskey` | `RecoveryPasskeyCeremony` | injected by `@pollar/react` | The passkey ceremonies wallet recovery uses (`create` / `get`). Without one, the passkey methods of `client.cosign.recovery` are unavailable. See [Wallet recovery](#wallet-recovery). |
 | `loginTimeoutMs` | `number`         | `45000`                          | Timeout of the final `POST /auth/login`, where the server mints the tokens and resolves the wallet. Every other request uses `requestTimeoutMs`. |
 | `locale`         | `string`         | unset: the browser or device language | Language of the SDK modals, as a BCP 47 tag (`'es'`, `'pt-BR'`, `'en'`), typically your app's current language. A language pinned in the dashboard (**Users > Sign-in look > Language**) wins over it. The modals have English, Spanish and Portuguese; another tag is skipped. Read it back with `pollar.getLocale()`; since 0.12.1, `pollar.setLocale(tag)` changes it at runtime (`undefined` clears it) and `pollar.onLocaleChange(cb)` reports each change, which the React and React Native providers follow. |
@@ -194,7 +194,7 @@ unsubscribe();
 
 ### `pollar.getWallet()`
 
-The signed-in user's Stellar wallet as a `WalletInfo`, or `null` when there is no session or the user has no Stellar wallet (an app with [on-demand wallet creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation), or a user who signed in with a Solana wallet in an app whose wallets Pollar custodies). After a Solana wallet login in a Turnkey app it is the Turnkey wallet Pollar created on Stellar ([Users who sign in with their own wallet](https://docs.pollar.xyz/docs/core-concepts/wallet-creation#users-who-sign-in-with-their-own-wallet)).
+The signed-in user's Stellar wallet as a `WalletInfo`, or `null` when there is no session or the user has no Stellar wallet (an app with [on-demand wallet creation](https://docs.pollar.xyz/docs/core-concepts/wallet-creation), or a user who signed in with a Solana wallet in an app whose wallets Pollar custodies). After a Solana wallet login in an app with co-signed or self-custody wallets it is the co-signed or self-custody wallet Pollar created on Stellar ([Users who sign in with their own wallet](https://docs.pollar.xyz/docs/core-concepts/wallet-creation#users-who-sign-in-with-their-own-wallet)).
 
 ```typescript
 const wallet = pollar.getWallet();
@@ -235,9 +235,9 @@ await pollar.createWallet({ custody: 'SELF_CUSTODY' }); // or 'COSIGNED'
 
 | Option | Type | Description |
 |---|---|---|
-| `custody` | `'COSIGNED' \| 'SELF_CUSTODY'` | The Turnkey custody the user picked: co-signed (2-of-2 with Pollar's approver) or self-custody (the user alone). Ignored when the app sets the custody itself |
+| `custody` | `'COSIGNED' \| 'SELF_CUSTODY'` | The custody the user picked: co-signed (2-of-2 with Pollar's approver) or self-custody (the user alone). Ignored when the app sets the custody itself |
 
-A Turnkey wallet uses this device's key as its first credential, and it needs a recovery method before it signs (see [Wallet recovery](#wallet-recovery)).
+A co-signed or self-custody wallet uses this device's key as its first credential, and it needs a recovery method before it signs (see [Wallet recovery](#wallet-recovery)).
 
 Throws a `PollarApiError`:
 
@@ -401,7 +401,7 @@ const unsubscribe = pollar.onTransactionStateChange((state) => {
 | `submitting`                  | Submitting the signed transaction.                                  |
 | `signing-submitting`          | Custodial atomic sign+submit (server swallows the boundary).        |
 | `building-signing-submitting` | Custodial atomic build+sign+submit (`runTx` / `buildAndSignAndSubmitTx`). |
-| `awaiting_cosign`             | A Turnkey wallet: the request (`request: CosignRequest`) waits for this device's vote. Once the user confirmed the signature, the SDK verifies and proposes it; under `cosignManual` your app does. |
+| `awaiting_cosign`             | A co-signed or self-custody wallet: the request (`request: CosignRequest`) waits for this device's vote. Once the user confirmed the signature, the SDK verifies and proposes it; under `cosignManual` your app does. |
 | `submitted`                   | Accepted by the network; awaiting ledger confirmation. `hash` is set. `slow: true` once it is past the confirmation window (about 40 seconds) and read on in the background. |
 | `success`                     | Transaction confirmed. `hash` is available.                         |
 | `error`                       | Transaction failed. Carries `phase`, and optionally `code` / `message` / `details`. |
@@ -748,12 +748,12 @@ await pollar.signRampLeg(order.id, order.pendingAction.actionId);
 
 ### Wallet steps
 
-A route can wait on the user's wallet. `runRampWalletStep(step, custody?)` runs the step `rampWalletStep` returned and resolves to `{ recoveryRequired }`: true when the Turnkey wallet it leaves needs a recovery method before it signs. `set_up_recovery` does nothing itself; open the recovery flow, then quote again.
+A route can wait on the user's wallet. `runRampWalletStep(step, custody?)` runs the step `rampWalletStep` returned and resolves to `{ recoveryRequired }`: true when the co-signed or self-custody wallet it leaves needs a recovery method before it signs. `set_up_recovery` does nothing itself; open the recovery flow, then quote again.
 
 | Method | Description |
 |---|---|
 | `runRampWalletStep(step, custody?)` | `create_wallet` -> `createWallet`, `set_up_wallet` -> `setUpRampWallet`, `migrate_custody` -> `cosign.migrateWallets` |
-| `setUpRampWallet(chain, custody?)` -> `Promise<RampWalletSetup>` | A Turnkey wallet on a chain the route passes through (`POLYGON` or `SOLANA`), with this device as its first credential. It signs once `recoveryConfigured` |
+| `setUpRampWallet(chain, custody?)` -> `Promise<RampWalletSetup>` | A co-signed or self-custody wallet on a chain the route passes through (`POLYGON` or `SOLANA`), with this device as its first credential. It signs once `recoveryConfigured` |
 
 ---
 
@@ -1020,7 +1020,7 @@ Ownership proofs signed by the user's Stellar wallet, custodial or external:
 
 ## Confirmation policy
 
-Every signing call can ask the user first, whatever the wallet's custody: custodial, Turnkey (co-signed or self-custody) or external. Two settings decide it:
+Every signing call can ask the user first, whatever the wallet's custody: custodial, co-signed, self-custody or external. Two settings decide it:
 
 - **The app's dashboard setting**, under [Wallets > Settings](https://docs.pollar.xyz/docs/operator-guide/wallets/settings): always ask (`PROMPT`, the default), ask and then sign for a window (`WINDOW`, 5 minutes and 50 USD by default), or never ask (`AUTO`).
 - **`confirmation` in `PollarClientConfig`**: `'prompt'`, `'auto'` or `{ window: { seconds, maxUsd } }`.
@@ -1031,7 +1031,7 @@ With `confirmation` unset, the SDK follows the dashboard. Set, the stricter of t
 |---|---|
 | `'prompt'` | Every signature is shown first and waits for the user. An external wallet then shows its own popup |
 | `{ window: { seconds, maxUsd } }` | A confirmed signature opens a window of `seconds`. Inside it, the next signatures sign without asking while their USD total stays within `maxUsd`. Only a payment the SDK builds itself (`sendPayment`, `runTx('payment', ...)`) has a value it can read; any other signature (a raw `signTx`, a swap, a contract call) always asks, and so does an asset with no price. The window closes on logout |
-| `'auto'` | No prompt. A Turnkey wallet still votes through the device; an external wallet still shows its own popup |
+| `'auto'` | No prompt. A co-signed or self-custody wallet still votes through the device; an external wallet still shows its own popup |
 
 A ramp leg always asks, whatever the policy, with one exception: a ramp provider's sign-in. It signs a transaction the network can never accept (sequence 0, data entries only), so no money moves and nothing is sent; it proves to the provider that the wallet is the user's. Under `'auto'`, `client.autoApproveSignIn(request)` approves it on the device without the prompt, and `<RampWidget>` calls it before opening the approval. It resolves `false`, leaving the request for the prompt, under any other policy, with `cosignManual`, or for anything that is not a sign-in.
 
@@ -1051,9 +1051,9 @@ pollar.onConfirmationRequest((pending) => {
 
 ---
 
-## Turnkey wallets
+## Co-signed and self-custody wallets
 
-An app whose [wallet custody](https://docs.pollar.xyz/docs/operator-guide/wallets/settings) is a Turnkey mode gives each user a wallet in their own Turnkey sub-organization:
+An app whose [wallet custody](https://docs.pollar.xyz/docs/operator-guide/wallets/settings) is a co-signed or self-custody mode gives each user a wallet in their own sub-organization at the signing provider:
 
 - **Co-signed** (`COSIGNED`): a 2-of-2 quorum of this device's key and Pollar's approver key. Every signature needs both votes, on Stellar, Solana and Polygon.
 - **Self-custody** (`SELF_CUSTODY`): the user alone, at threshold 1. Only the user's credentials sign.
@@ -1078,9 +1078,9 @@ When the user approves, the device:
    | Polygon | The unsigned EIP-1559 transaction is decoded: chain id, and only a POL / ERC-20 transfer, `approve`, Uniswap V3 `exactInputSingle` or CCTP V2 `depositForBurn` with the stated destination, value and calldata |
    | Account derivation | Wallet id and parameters |
 
-3. **Proposes** the Turnkey activity it built from the values it checked, stamped with the device key. Pollar's approver votes second.
+3. **Proposes** the signing activity it built from the values it checked, stamped with the device key. Pollar's approver votes second.
 
-A mismatch throws `SDK_COSIGN_VERIFICATION_FAILED` and nothing is sent. A vote gets 60 seconds; if the connection drops meanwhile, the client reads the request back and reports it as it stands. When Turnkey refuses the request, the error is `SDK_COSIGN_TURNKEY_REJECTED`; `cosignRefusalMessage(error)` gives the text with Turnkey's own reason.
+A mismatch throws `SDK_COSIGN_VERIFICATION_FAILED` and nothing is sent. A vote gets 60 seconds; if the connection drops meanwhile, the client reads the request back and reports it as it stands. When the signing provider refuses the request, the error is `SDK_COSIGN_SIGNER_REJECTED`; `cosignRefusalMessage(error)` gives the text with the provider's own reason.
 
 Until the wallet has a recovery method, everything except its setup (account creation, trustlines) is refused with `SDK_WALLET_RECOVERY_REQUIRED` (409). See [Wallet recovery](#wallet-recovery).
 
@@ -1091,14 +1091,14 @@ The raw surface, for an app that drives the flow itself (`cosignManual: true`) o
 | Method | Description |
 |---|---|
 | `pending()` -> `Promise<CosignRequest[]>` | The requests waiting for the user |
-| `get(id, { sync? })` | One request; `sync` re-reads the activity from Turnkey first |
+| `get(id, { sync? })` | One request; `sync` re-reads the activity from the signing provider first |
 | `refresh(request \| id)` | Rebuild the request right before the vote; same id. A request the client composed itself (`refreshable: false`) comes back as is |
-| `verify(request)` -> `Promise<CosignVerification>` | The check above, without proposing. `{ ok: true, localHash, proposal }` (the Turnkey request `approve` submits) or `{ ok: false, reason }` |
+| `verify(request)` -> `Promise<CosignVerification>` | The check above, without proposing. `{ ok: true, localHash, proposal }` (the signing request `approve` submits) or `{ ok: false, reason }` |
 | `approve(request \| id)` | Vote yes: refreshes, verifies, then relays the proposal. Always verifies. Resolves with the request after both votes: approved and signed (and submitted, for intents that submit), or still pending |
-| `settle(request)` | Read a proposed request back until Turnkey settles it. Still pending after a few reads, it is returned as is |
+| `settle(request)` | Read a proposed request back until the signing provider settles it. Still pending after a few reads, it is returned as is |
 | `reject(request \| id)` | Vote no. Final: closes the request on the server. The request is read first, and only one still pending is cancelled |
 | `cancel(id)` | Close the request as rejected. Final |
-| `relay(path, body, { requestId? })` | Stamp a Turnkey request with the device key and have sdk-api forward it unchanged |
+| `relay(path, body, { requestId? })` | Stamp a signing request with the device key and have sdk-api forward it unchanged |
 | `inspectQuorum({ report? })` -> `Promise<CosignQuorumReport>` | Reads the sub-organization back with the device key and reports whether it is the quorum the custody promises: two root users at threshold 2 (co-signed) or the user alone at threshold 1 (self-custody), with this device registered. Run once after the wallet is created, before the first deposit |
 | `switchCustody(to)` -> `Promise<CosignQuorumReport>` | Move the wallet between `'COSIGNED'` and `'SELF_CUSTODY'`. Each step is checked on the device before it is stamped; a switch that stops halfway resumes on the next call. Throws `SDK_COSIGN_CUSTODY_SWITCH_NOT_ALLOWED` for an app that does not let its users choose, `SDK_COSIGN_CUSTODY_SWITCH_PENDING` while a co-sign request waits |
 | `devices()` -> `Promise<CosignDevicesContent>` | The user's enrolled devices, the custody and the quorum state |
@@ -1113,13 +1113,13 @@ With `cosignManual: true`, a signing call on a co-signed wallet returns `{ statu
 
 ### Wallet recovery
 
-A Turnkey wallet needs a way back in that does not depend on this device. The user adds it directly with Turnkey: Pollar never sets a recovery method or confirms one. `client.cosign.recovery` is the surface; `<RecoveryModal>` in `@pollar/react` and `@pollar/react-native` is the UI. See [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide).
+A co-signed or self-custody wallet needs a way back in that does not depend on this device. The user adds it directly with the signing provider: Pollar never sets a recovery method or confirms one. `client.cosign.recovery` is the surface; `<RecoveryModal>` in `@pollar/react` and `@pollar/react-native` is the UI. See [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide).
 
 | Method | Description |
 |---|---|
 | `status()` -> `Promise<RecoveryState>` | `required`, `configured`, the confirmed `email`, the `passkeys` and the `devices` |
 | `addPasskey({ name? })` / `removePasskey(authenticatorId)` | Register or remove a passkey (synced by the platform, iCloud or Google). Needs a `recoveryPasskey` ceremony; `passkeyAvailable` says whether one is set |
-| `startEmail(email)` / `confirmEmail(code)` | Email a code to confirm an address, then confirm it. The code goes encrypted to Turnkey, never through Pollar |
+| `startEmail(email)` / `confirmEmail(code)` | Email a code to confirm an address, then confirm it. The code goes encrypted to the signing provider, never through Pollar |
 | `requestDeviceEnrollment(label?)` -> `{ id, expiresAt }` | On a new device: ask an enrolled device to add this one |
 | `approveDevice(enrollmentId)` / `rejectDevice(enrollmentId)` | On an enrolled device: answer that request |
 | `recoverWithPasskey()` | On a device that lost access: a passkey adds this device's key |
@@ -1130,15 +1130,15 @@ The passkey ceremony comes from the platform layer: `PollarClientConfig.recovery
 
 ### Custody migration
 
-When the app's wallets live in Turnkey and the user still has wallets Pollar custodies, the device moves them:
+When the app's wallets are co-signed or self-custody and the user still has wallets Pollar custodies, the device moves them:
 
 | Method | Description |
 |---|---|
 | `cosign.custodyMigration()` -> `Promise<CustodyMigrationState>` | Whether a move is `required`, the target `toCustody`, whether the user picks it (`choice`), and each wallet's `status`, `addressChanges` and `newAddress` |
-| `cosign.migrateWallet(custody?, { chain? })` | Move one wallet. Stellar keeps its address; Solana and Polygon move every token and the native balance to the user's Turnkey account on that chain, a new address |
+| `cosign.migrateWallet(custody?, { chain? })` | Move one wallet. Stellar keeps its address; Solana and Polygon move every token and the native balance to the user's account at the signing provider on that chain, a new address |
 | `cosign.migrateWallets(custody?)` | Move every wallet that still has to, Stellar first |
 
-`custody` is the user's pick when the app leaves it to them. A move throws `SDK_CUSTODY_MIGRATION_BLOCKED`, with `body.reasons`, while something still points at the old wallet (an open ramp order, a transaction in flight). Like any new Turnkey wallet, the moved one needs a recovery method before it signs. `<CustodyMigrationModal>` in `@pollar/react` runs this after login.
+`custody` is the user's pick when the app leaves it to them. A move throws `SDK_CUSTODY_MIGRATION_BLOCKED`, with `body.reasons`, while something still points at the old wallet (an open ramp order, a transaction in flight). Like any new co-signed or self-custody wallet, the moved one needs a recovery method before it signs. `<CustodyMigrationModal>` in `@pollar/react` runs this after login.
 
 ---
 
@@ -1237,7 +1237,7 @@ try {
 | Helper | Returns |
 |---|---|
 | `appUnavailableMessage(error)` | The text for an error the user cannot fix and the app's owner must: `SDK_CREDITS_INSUFFICIENT` or `SDK_BILLING_OVERDUE` (402). `null` for any other error. The SDK also logs one console warning for the developer |
-| `cosignRefusalMessage(error)` | The text for `SDK_COSIGN_TURNKEY_REJECTED`, with Turnkey's own reason; `null` for any other error |
+| `cosignRefusalMessage(error)` | The text for `SDK_COSIGN_SIGNER_REJECTED`, with the provider's own reason; `null` for any other error |
 | `transactionErrorMessage(code, details)` | User-facing text for a failed transaction or approval, on-chain result codes included |
 | `hederaEvmAddress(accountId)` | The EVM address of a Hedera account id: `'0.0.11747181'` is `'0x0000000000000000000000000000000000b33f6d'`. MetaMask and other EVM wallets pay a Pollar Hedera wallet through it. `null` for anything that is not `0.0.N` |
 | `toBaseUnits(amount, decimals)` / `fromBaseUnits(base, decimals)` | Convert between a decimal string and integer base units (`'1.5'` with 9 decimals is `'1500000000'`). `toBaseUnits` throws on a malformed amount or on more fractional digits than the asset has |
@@ -1336,7 +1336,7 @@ import type {
   EarnPosition,
   DistributionRule,
   SessionInfo,
-  // confirmations and Turnkey wallets
+  // confirmations and co-signed and self-custody wallets
   ConfirmationPolicy,
   ConfirmationRequest,
   PendingConfirmation,

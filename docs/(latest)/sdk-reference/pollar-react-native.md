@@ -2,7 +2,7 @@
 title: "@pollar/react-native"
 ---
 
-React Native bindings for Pollar: a context provider, a hook, pre-built modals and native panels for authentication, transactions, ramps and Turnkey wallets in mobile apps. Built on top of `@pollar/core`, with the same client underneath as [`@pollar/react`](https://docs.pollar.xyz/docs/sdk-reference/pollar-react).
+React Native bindings for Pollar: a context provider, a hook, pre-built modals and native panels for authentication, transactions, ramps and co-signed and self-custody wallets in mobile apps. Built on top of `@pollar/core`, with the same client underneath as [`@pollar/react`](https://docs.pollar.xyz/docs/sdk-reference/pollar-react).
 
 **Version:** `0.12.0`. It requires `@pollar/core@^0.12.0` and talks to SDK API v3.
 
@@ -94,7 +94,7 @@ import { createAppStateVisibilityProvider } from '@pollar/core/adapters/react-na
 const visibilityProvider = await createAppStateVisibilityProvider();
 ```
 
-### 5. Recovery passkeys (Turnkey wallets)
+### 5. Recovery passkeys (co-signed and self-custody wallets)
 
 The passkey methods of wallet recovery need a WebAuthn ceremony. On the web `@pollar/react` installs one; on React Native pass your own as `recoveryPasskey` in the client config (a `RecoveryPasskeyCeremony` with `create` and `get`, backed by a native passkey library). Without it the passkey options are unavailable (`SDK_COSIGN_PASSKEY_UNAVAILABLE`) and the user recovers with an email code or another device. See [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide).
 
@@ -175,7 +175,7 @@ const {
   ramp, // { direction, order } the widget follows, kept while it is closed
   setRamp,
 
-  // Turnkey wallets and confirmations
+  // co-signed and self-custody wallets and confirmations
   cosign, openCosignModal, setCosignNextStep,
   recovery, recoveryLocked, refreshRecovery, openRecoveryModal,
   custodyMigration, refreshCustodyMigration,
@@ -226,7 +226,7 @@ The login modal also offers Freighter and Albedo when the application enables th
 - `<KycModal>`, `<KycStatus>`, `<WalletBalanceModal>`, `<CardModal>`, `<BridgeModal>`: the modals, for when you mount one yourself.
 - `<RequirementFormModal>`, `<RegistryCheckModal>`, `<ProviderRegistrationModal>`: the requirement steps a ramp route or a card provider asks for. Props as in [`@pollar/react`](https://docs.pollar.xyz/docs/sdk-reference/pollar-react).
 - `<RampWidget>`, `<RouteDisplay>`, `<RejectedRouteDisplay>`: the ramp flow on the v3 API (below).
-- `<CosignModal>`, `<RecoveryModal>`, `<CustodyMigrationModal>`: the Turnkey wallet screens the provider opens by itself.
+- `<CosignModal>`, `<RecoveryModal>`, `<CustodyMigrationModal>`: the co-signed or self-custody wallet screens the provider opens by itself.
 - Feature modals: `SendModal`, `ReceiveModal`, `EnabledAssetsModal`, `SessionsModal`, `SwapModal`, `EarnModal`, `DistributionRulesModal` (or `FeatureModal` with a `feature` name).
 - Templates: `LoginModalTemplate`, `TransactionModalTemplate`, `KycModalTemplate`, `RampWidgetTemplate`, `TxHistoryModalTemplate`, `WalletBalanceModalTemplate`, `WalletButtonTemplate`, `CosignModalTemplate`, `RecoveryModalTemplate`, `CustodyMigrationModalTemplate`: the presentational layer of each component, to build your own container around it.
 - `createPollarAdapterHook(key)`: builds a typed hook over an adapter passed to `PollarProvider`. Each method builds the transaction and then signs and submits it, or, for a method that returns `{ unsignedAuthEntry, validUntilLedger, complete }`, signs the entry without submitting and resolves to what `complete` returned (see [Pay for APIs with x402](https://docs.pollar.xyz/docs/guides/x402-payments)).

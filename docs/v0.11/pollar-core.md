@@ -33,7 +33,7 @@ const pollar = new PollarClient({
 | `apiKey`         | `string`         | —                                | **Required.** Your Pollar publishable key.                                 |
 | `stellarNetwork` | `StellarNetwork` | `'testnet'`                      | Target Stellar network: `'testnet'` or `'mainnet'`.                        |
 | `baseUrl`        | `string`         | `'https://sdk.api.pollar.xyz'`   | Override the Pollar API base URL. Pass the origin only: the SDK appends the API version (`/v3` from 0.12.0, `/v2` in 0.11.x). Useful for self-hosted deployments. |
-| `confirmation`   | `'auto' \| 'prompt'` | `'auto'`                     | Confirmation policy. `'auto'`: the SDK settles every signature itself (for a co-signed wallet the device verifies the request against Turnkey and votes on its own). `'prompt'`: every signature is shown to the user first, whatever the custody. See [Co-signed wallets](#co-signed-wallets). |
+| `confirmation`   | `'auto' \| 'prompt'` | `'auto'`                     | Confirmation policy. `'auto'`: the SDK settles every signature itself (for a co-signed wallet the device verifies the request against the signing provider and votes on its own). `'prompt'`: every signature is shown to the user first, whatever the custody. See [Co-signed wallets](#co-signed-wallets). |
 | `cosignManual`   | `boolean`        | `false`                          | Keep the raw `cosign_pending` outcome instead of letting the SDK settle co-sign requests: your app drives `client.cosign` itself. |
 | `cosignKeyManager` | `KeyManager`   | —                                | Where the device key of a co-signed wallet lives; defaults to the client's `keyManager`. |
 | `loginTimeoutMs` | `number`         | `45000`                          | How long `login()` waits for an OAuth / wallet round-trip before failing. |
@@ -963,7 +963,7 @@ Ownership proofs signed by the user's Stellar wallet, custodial or external:
 
 ## Co-signed wallets
 
-A mainnet app whose dashboard sets [wallet custody](https://docs.pollar.xyz/docs/operator-guide/wallets/settings) to **Co-signed with Turnkey** gives each user a 2-of-2 quorum: this device's key plus Pollar's approver key. Every signature needs both votes, on Stellar, Solana and Polygon. The concepts are in [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets); this section is the client surface.
+A mainnet app whose dashboard sets [wallet custody](https://docs.pollar.xyz/docs/operator-guide/wallets/settings) to **Co-signed** gives each user a 2-of-2 quorum: this device's key plus Pollar's approver key. Every signature needs both votes, on Stellar, Solana and Polygon. The concepts are in [Co-signed Wallets](https://docs.pollar.xyz/docs/core-concepts/co-signed-wallets); this section is the client surface.
 
 The device key is a second P-256 key kept under the `cosign` namespace of the client's storage (`cosignKeyManager` to hold it elsewhere, for example hardware-backed). Logout does not reset it, so the user's vote survives signing out. `login()` and `createWallet()` send its public key, which becomes the user's half of the quorum: a user on an SDK older than 0.11.5 cannot create a co-signed wallet.
 
@@ -973,7 +973,7 @@ The device key is a second P-256 key kept under the `cosign` namespace of the cl
 
 | Policy | Custodial wallet | Co-signed wallet | External wallet |
 |---|---|---|---|
-| `'auto'` (default) | Signs on the server, no prompt | The device verifies the request against Turnkey and votes on its own; `signTx` returns `signed`, `runTx` returns `success`, exactly as for a custodial wallet | Only the wallet's own popup |
+| `'auto'` (default) | Signs on the server, no prompt | The device verifies the request against the signing provider and votes on its own; `signTx` returns `signed`, `runTx` returns `success`, exactly as for a custodial wallet | Only the wallet's own popup |
 | `'prompt'` | Shows the transaction first, then signs | Shows it first, then verifies and votes | Shows it first, then the wallet's popup |
 
 Under `'prompt'`, `@pollar/react` renders the prompt (`<ConfirmModal>`); a headless app subscribes with `onConfirmationRequest` and answers each `PendingConfirmation` with `confirm()` or `reject()`. While nothing is subscribed, a signing call fails with `SDK_CONFIRMATION_UNAVAILABLE` rather than signing unasked.
@@ -992,7 +992,7 @@ pollar.onConfirmationRequest((pending) => {
 
 ### What the device verifies
 
-Before voting, the device asks Pollar to **rebuild** a refreshable request (a Solana blockhash lasts about a minute, a Stellar sequence a few), then reads Turnkey's copy of the activity with its own key and compares:
+Before voting, the device asks Pollar to **rebuild** a refreshable request (a Solana blockhash lasts about a minute, a Stellar sequence a few), then reads the signing provider's copy of the activity with its own key and compares:
 
 | Chain | Check |
 |---|---|
@@ -1010,12 +1010,12 @@ The raw surface, for an app that drives the flow itself (`cosignManual: true`) o
 | Method | Description |
 |---|---|
 | `pending()` → `Promise<CosignRequest[]>` | The requests waiting for this device's vote |
-| `get(id, { sync? })` | One request; `sync` re-reads the activity from Turnkey first |
+| `get(id, { sync? })` | One request; `sync` re-reads the activity from the signing provider first |
 | `verify(request)` → `Promise<CosignVerification>` | The check above, without voting. `{ ok: true, localHash, turnkeyPayload }` or `{ ok: false, reason }` |
 | `approve(request \| id, { verify? })` | Vote yes. Verifies first unless told not to. Resolves with the request after the vote: approved and signed (and submitted, for intents that submit), or still pending |
 | `reject(request \| id)` | Vote no. Final |
-| `cancel(id)` | Withdraw Pollar's vote: the activity is rejected in Turnkey. Final |
-| `refresh(request \| id)` | Rebuild the request right before the vote; same id, new Turnkey activity |
+| `cancel(id)` | Withdraw Pollar's vote: the activity is rejected at the signing provider. Final |
+| `refresh(request \| id)` | Rebuild the request right before the vote; same id, new signing activity |
 | `inspectQuorum({ report? })` → `Promise<CosignQuorumReport>` | Reads the sub-organization back and reports whether it is the promised quorum: two root users, threshold 2, this device registered. Run once after the wallet is created, before the first deposit |
 | `devices()` → `Promise<CosignDevicesContent>` | The user's enrolled devices and the quorum state |
 | `revokeDevice(deviceId, { force? })` | Revoke one of the user's devices. Revoking the key this device signs with locks it out, so it is refused unless `force` |
