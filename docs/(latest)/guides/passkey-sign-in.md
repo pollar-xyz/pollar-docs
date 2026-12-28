@@ -17,7 +17,7 @@ Requires `@pollar/core` / `@pollar/react` / `@pollar/react-native` **0.12.1** or
 
 ## Before you start: the domain
 
-A passkey belongs to **one domain**. One made on `app.example.com` does not exist on `www.example.com`. Decide which domain your users sign in on, and add it under **Developers > Domains** in the dashboard: Pollar refuses a passkey from any other.
+A passkey belongs to **one domain**. One made on `app.example.com` does not exist on `www.example.com`. Decide which domain your users sign in on, and add it under **Developers > Websites** in the dashboard: Pollar refuses a passkey from any other.
 
 ---
 
@@ -126,7 +126,7 @@ const config = {
 };
 ```
 
-`rpId` is your domain: one of the origins under **Developers > Domains**. The domain has to name your app:
+`rpId` is your domain: one of the origins under **Developers > Websites**. The domain has to name your app:
 
 - **iOS 15+**: serve `https://<domain>/.well-known/apple-app-site-association` with `{ "webcredentials": { "apps": ["<TEAM_ID>.<BUNDLE_ID>"] } }`, and add the associated domain `webcredentials:<domain>` to the app.
 - **Android 9+**: serve `https://<domain>/.well-known/assetlinks.json` with the relation `delegate_permission/common.get_login_creds`, your package name and the SHA-256 fingerprint of your signing certificate.
