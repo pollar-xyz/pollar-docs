@@ -2,6 +2,8 @@
 title: "How the C-Address Lifecycle Works"
 ---
 
+> **Retired.** Smart wallets take no new sign-ups and no sign-ins: `createSmartWallet()` and `loginSmartWallet()` end in `SDK_SMART_WALLET_RETIRED`. They ran on testnet only. To let users sign in with a fingerprint or a face, use the [passkey login](https://docs.pollar.xyz/docs/guides/passkey-sign-in), which gives them the same wallets as any other login, on every chain. This page describes how they worked.
+
 Pollar gives you a single passkey login call (`createSmartWallet()` / `loginSmartWallet()`) and handles the contract account underneath. This page explains what happens for **C-addresses**: useful when debugging, surfacing progress in your UI, or reasoning about costs.
 
 ## G-address vs C-address at a glance

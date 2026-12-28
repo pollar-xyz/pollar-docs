@@ -2,6 +2,8 @@
 title: "C-Address Quickstart"
 ---
 
+> **Retired.** Smart wallets take no new sign-ups and no sign-ins: `createSmartWallet()` and `loginSmartWallet()` end in `SDK_SMART_WALLET_RETIRED`. They ran on testnet only. To let users sign in with a fingerprint or a face, use the [passkey login](https://docs.pollar.xyz/docs/guides/passkey-sign-in), which gives them the same wallets as any other login, on every chain. This page describes how they worked.
+
 This guide takes a user from zero to a **payment-ready smart wallet** on Stellar. The user signs in with a **passkey** (Face ID / Touch ID / security key) and Pollar handles the rest: deploying the contract account (C-address), sponsoring fees, and reaching a state where the wallet can send and receive assets. The user never sees a seed phrase or manages a private key.
 
 > **Browser-only.** The passkey ceremony runs via WebAuthn in the browser. `@pollar/react` wires it automatically; a raw `@pollar/core` setup must supply a `passkey` (and `passkeySign`) ceremony. React Native support needs a native passkey provider.

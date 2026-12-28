@@ -30,6 +30,7 @@ Leave a field empty (or click **Reset to defaults**) to use the platform default
 | **Google**    | OAuth 2.0         | None: Pollar handles the OAuth flow |
 | **GitHub**    | OAuth 2.0         | None: Pollar handles the OAuth flow |
 | **Email OTP** | One-time password | None: Pollar sends the OTP email    |
+| **Passkey** | WebAuthn | Turn it on in **Sign-in look**; see [the guide](https://docs.pollar.xyz/docs/guides/passkey-sign-in) |
 | **External wallet** | Freighter / Albedo built-in; more via adapters | Connects an existing Stellar wallet |
 | **Discord** `upcoming` | OAuth 2.0 | Not yet supported by `login()`       |
 

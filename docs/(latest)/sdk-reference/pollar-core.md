@@ -182,8 +182,8 @@ unsubscribe();
 | `signing_wallet_challenge`| The wallet is counter-signing the SEP-10 challenge.      |
 | `wallet_not_installed`    | The requested wallet extension is not installed.         |
 | `authenticating_wallet`   | Authenticating with the connected wallet.                |
-| `creating_passkey`        | Running the passkey (Smart Wallet) device ceremony.      |
-| `deploying_smart_account` | Deploying the passkey C-address on-chain (new users).    |
+| `creating_passkey`        | Running the passkey prompt of the device.                |
+| `deploying_smart_account` | Not emitted: smart wallets are retired.                  |
 | `authenticating`          | Finalizing authentication with the Pollar server.        |
 | `authenticated`           | User is authenticated. `session` and `verified` are set. |
 | `error`                   | An error occurred. `message` and `errorCode` are set.    |
@@ -974,16 +974,16 @@ Manage the authenticated user's active sessions (devices).
 
 ---
 
-## Smart Wallets (passkey)
+## Passkeys
 
-Passkey-backed Soroban **C-address** login. Requires a `passkey` ceremony in
-`PollarClientConfig` (`@pollar/react` supplies one via `@simplewebauthn/browser`;
-browser-only for now).
+- `pollar.loginWithPasskey()` / `pollar.signUpWithPasskey()`: sign in, or create an account, with a passkey. They need a `passkey` ceremony in `PollarClientConfig` (`@pollar/react` installs the browser's; React Native uses `createNativePasskeys`).
+- `pollar.signInMethods`: `list()`, `addPasskey({ signs? })`, `addProvider(provider)`, `startEmail(email)`, `confirmEmail(code)`, `remove(id)`, `signWithPasskey(id)`, `signWithClick()`, `signWithClickByEmail(code)`.
+- `pollar.getSignInMethods()` / `pollar.onSignInMethodsChange(cb)`: the methods and `passkeySigning` (`mode`, `active`, `setupRequired`), read once per session.
+- `pollar.onPasskeySetupRequired(cb)`: a signature was refused because the user has to create a passkey.
 
-- `pollar.loginSmartWallet()`: log in with an existing passkey wallet.
-- `pollar.createSmartWallet()`: create + deploy a new passkey C-address.
+See [Sign in and sign with a passkey](https://docs.pollar.xyz/docs/guides/passkey-sign-in).
 
-See [Smart Wallets](https://docs.pollar.xyz/docs/smart-wallets/overview) for the full flow.
+`loginSmartWallet()` and `createSmartWallet()` are deprecated and end in `SDK_SMART_WALLET_RETIRED`.
 
 ---
 

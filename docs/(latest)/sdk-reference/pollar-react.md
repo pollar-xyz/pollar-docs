@@ -805,11 +805,11 @@ Props a custom template must handle:
 
 Other required props: `SendModalTemplateProps.onMax` / `onPaste`, `SwapModalTemplateProps.onReverse` / `onMax`, `SessionsModalTemplateProps.revokeError`. The Send, Receive and WalletButton templates take an optional `notReadyReason` (from `walletNotReadyReason`).
 
-> Live (non-template) components are also exported for direct rendering: `SendModal`, `SwapModal`, `EarnModal`, `CardModal`, `CosignModal`, `RecoveryModal`, `CustodyMigrationModal`, `ReceiveModal`, `EnabledAssetsModal`, `WalletBalanceModal`, `SessionsModal`, `DistributionRulesModal`, `KycModal`, `RequirementFormModal`, `RegistryCheckModal`, `ProviderRegistrationModal`, `RampWidget`, plus `KycStatus`, `RouteDisplay`, `RejectedRouteDisplay`, `ChainSelect` and `TxStatusView`. Each live modal takes `onClose` (`CustodyMigrationModal` takes `onMoved` / `onLater`).
+> Live (non-template) components are also exported for direct rendering: `SendModal`, `SwapModal`, `EarnModal`, `CardModal`, `CosignModal`, `RecoveryModal`, `CustodyMigrationModal`, `ReceiveModal`, `EnabledAssetsModal`, `WalletBalanceModal`, `SessionsModal`, `SignInMethodsModal`, `DistributionRulesModal`, `KycModal`, `RequirementFormModal`, `RegistryCheckModal`, `ProviderRegistrationModal`, `RampWidget`, plus `KycStatus`, `RouteDisplay`, `RejectedRouteDisplay`, `ChainSelect` and `TxStatusView`. Each live modal takes `onClose` (`CustodyMigrationModal` takes `onMoved` / `onLater`).
 >
 > Styling helpers: `buildModalCssVars(theme, accentColor, overrides?, variant?)`, `modalChrome(styles)`, `readableTextOn(background)` and the `ModalStyleOverrides` type (`backgroundColor`, `textColor`, `buttonColor`, `modalBorderRadius`, `buttonBorderRadius`). The CSS variables they feed are listed in [Theming](https://docs.pollar.xyz/docs/sdk-reference/theming).
 >
-> Passkeys: `browserPasskeyCeremony` and `browserPasskeySigner` are the WebAuthn implementations the provider installs on the client for smart wallets, and `browserRecoveryPasskey` the one it installs for co-signed or self-custody wallet recovery (`recoveryPasskey`). Export them to a client you build yourself.
+> Passkeys: `browserPasskeyCeremony` and `browserPasskeySigner` are the WebAuthn implementations the provider installs on the client, the first for the passkey sign-in, and `browserRecoveryPasskey` the one it installs for co-signed or self-custody wallet recovery (`recoveryPasskey`). Export them to a client you build yourself.
 
 Import the corresponding `*Props` type for full type safety:
 

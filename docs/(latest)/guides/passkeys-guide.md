@@ -3,10 +3,7 @@ title: "Passkeys and wallet recovery"
 description: "How a user keeps access to a co-signed or self-custody wallet when they lose the device: recovery passkeys, a confirmed email, a second device, and the phrase export."
 ---
 
-Passkeys play two roles in Pollar:
-
-- **Smart wallet login.** A passkey is the signer of a Soroban smart account (a `C...` address). See [Smart Wallets](https://docs.pollar.xyz/docs/smart-wallets/overview).
-- **Wallet recovery.** A passkey is one of the ways a user gets back into a co-signed or self-custody wallet from a new device. This guide covers this role.
+This guide covers passkeys as a way back into a co-signed or self-custody wallet from a new device. To sign in or confirm signatures with one, see [Sign in and sign with a passkey](https://docs.pollar.xyz/docs/guides/passkey-sign-in).
 
 Requires `@pollar/core` / `@pollar/react` / `@pollar/react-native` 0.12.0 or later.
 
@@ -58,7 +55,7 @@ export function RecoveryBanner() {
 
 On the web the provider installs `browserRecoveryPasskey`, the WebAuthn ceremony for recovery passkeys. Its relying party is the page's hostname, so a passkey created on your app's domain recovers the wallet on that domain.
 
-On React Native pass your own ceremony as `recoveryPasskey` in the client config; see [`@pollar/react-native`](https://docs.pollar.xyz/docs/sdk-reference/pollar-react-native). Without one the passkey options are unavailable (`SDK_COSIGN_PASSKEY_UNAVAILABLE`) and the user recovers with an email code or another device.
+On React Native spread `createNativePasskeys({ rpId })` into the client config; see [`@pollar/react-native`](https://docs.pollar.xyz/docs/sdk-reference/pollar-react-native). Without one the passkey options are unavailable (`SDK_COSIGN_PASSKEY_UNAVAILABLE`) and the user recovers with an email code or another device.
 
 ---
 

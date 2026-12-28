@@ -4,7 +4,7 @@ title: "Settings"
 
 **Dashboard > Wallets > Settings** · Chains: all
 
-The chains your app serves, who holds your users' wallet keys, when their wallets are created, and when a signature asks the user. The page has four cards. Funding has its own page, [Starting balance](https://docs.pollar.xyz/docs/operator-guide/wallets/account-funding).
+The chains your app serves, who holds your users' wallet keys, when their wallets are created, and when a signature asks the user. The page has five cards. Funding has its own page, [Starting balance](https://docs.pollar.xyz/docs/operator-guide/wallets/account-funding).
 
 ---
 
@@ -93,3 +93,17 @@ For **Ask, then remember for a while** set the **Window** (1 to 60 minutes, defa
 - It needs SDK 0.12 or later. Older SDKs keep their own setting.
 
 See the `confirmation` option in [@pollar/core](https://docs.pollar.xyz/docs/sdk-reference/pollar-core).
+
+---
+
+## Signing with a passkey
+
+Whether your users confirm a signature with a fingerprint, a face or the device's PIN instead of a click.
+
+| Option | What happens |
+| --- | --- |
+| **Optional** (default) | Each user chooses. Someone who signs up with a passkey starts with it on; everyone else keeps signing with a click until they turn it on. |
+| **Required** | Every signature takes a passkey. A user without one creates it before their first signature. Users who bring their own wallet keep signing in it. |
+| **Off** | Everyone signs with a click, however they sign in. |
+
+A user who signs with a passkey is asked on every signature, whatever **Signature confirmation** says. They cannot sign from an app on an SDK older than 0.12.1. See [Sign in and sign with a passkey](https://docs.pollar.xyz/docs/guides/passkey-sign-in).

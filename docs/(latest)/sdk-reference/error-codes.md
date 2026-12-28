@@ -393,7 +393,13 @@ End-user session and token errors (sdk-api). These are handled by the SDK's auth
 | `SDK_AUTH_INVALID_TOKEN` / `SDK_AUTH_TOKEN_EXPIRED` (401) | Access token invalid or expired |
 | `SDK_AUTH_DPOP_REQUIRED` / `SDK_AUTH_DPOP_INVALID` / `SDK_AUTH_DPOP_USE_NONCE` (401) | DPoP proof required / invalid / needs nonce |
 | `SDK_REFRESH_TOKEN_INVALID` / `_EXPIRED` / `_REUSED` (401) | Refresh token invalid, expired, or reused |
-| `PASSKEY_CHALLENGE_MISSING` / `PASSKEY_VERIFICATION_FAILED` / `PASSKEY_DEPLOY_FAILED` | Passkey ceremony errors (smart wallets) |
+| `PASSKEY_CHALLENGE_MISSING` (400) / `PASSKEY_VERIFICATION_FAILED` (401) / `PASSKEY_UNKNOWN_CREDENTIAL` (404) | The passkey sign-in expired, did not verify (often a domain missing from your allowed origins), or is of nobody in this app |
+| `SDK_PASSKEY_SIGNATURE_REQUIRED` / `SDK_PASSKEY_SETUP_REQUIRED` / `SDK_PASSKEY_NOT_IN_WALLET` (409) | The signature needs a passkey; the user has to create one; their wallet does not hold that one |
+| `SDK_PASSKEY_APPROVAL_INVALID` (403) | The passkey approval expired, was used, or is for another request |
+| `SDK_PASSKEY_CANCELLED` | SDK only: the user closed the passkey prompt; nothing was sent |
+| `SDK_IDENTITY_IN_USE` / `SDK_IDENTITY_ALREADY_LINKED` / `SDK_IDENTITY_LINK_UNSUPPORTED` (409) | The sign-in method belongs to another account; the user has one of that kind; this account takes no other methods |
+| `SDK_LAST_SIGN_IN_METHOD` (409) | The user's only way to sign in cannot be removed |
+| `SDK_SMART_WALLET_RETIRED` (409) | Smart wallets take no sign-up and no sign-in |
 
 > This is not the full enum: the server defines additional internal codes (hub-api admin, Pollar Pay, wallet services). The codes above are the ones an SDK or Server API integrator is most likely to encounter.
 

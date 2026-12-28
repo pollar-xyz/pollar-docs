@@ -94,9 +94,17 @@ import { createAppStateVisibilityProvider } from '@pollar/core/adapters/react-na
 const visibilityProvider = await createAppStateVisibilityProvider();
 ```
 
-### 5. Recovery passkeys (co-signed and self-custody wallets)
+### 5. Passkeys
 
-The passkey methods of wallet recovery need a WebAuthn ceremony. On the web `@pollar/react` installs one; on React Native pass your own as `recoveryPasskey` in the client config (a `RecoveryPasskeyCeremony` with `create` and `get`, backed by a native passkey library). Without it the passkey options are unavailable (`SDK_COSIGN_PASSKEY_UNAVAILABLE`) and the user recovers with an email code or another device. See [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide).
+Signing in, confirming signatures and recovering a wallet with a passkey need the native prompt. Install [`react-native-passkey`](https://github.com/f-23/react-native-passkey) and spread the adapter into the client config:
+
+```ts
+import { createNativePasskeys } from '@pollar/core/adapters/react-native-passkey';
+
+const config = { apiKey, storage, ...createNativePasskeys({ rpId: 'app.example.com' }) };
+```
+
+`rpId` is your domain, which has to name the app: see [Sign in and sign with a passkey](https://docs.pollar.xyz/docs/guides/passkey-sign-in#react-native). Without it the SDK offers no passkey option, and a user who signs with a passkey on the web cannot sign in the app (`SDK_COSIGN_PASSKEY_UNAVAILABLE`).
 
 ---
 

@@ -2,6 +2,8 @@
 title: "Smart Wallets (C-Addresses)"
 ---
 
+> **Retired.** Smart wallets take no new sign-ups and no sign-ins: `createSmartWallet()` and `loginSmartWallet()` end in `SDK_SMART_WALLET_RETIRED`. They ran on testnet only. To let users sign in with a fingerprint or a face, use the [passkey login](https://docs.pollar.xyz/docs/guides/passkey-sign-in), which gives them the same wallets as any other login, on every chain. This page describes how they worked.
+
 **Smart wallets** let a user onboard with a **passkey** (WebAuthn: Face ID / Touch ID / a security key) that controls a Stellar **smart contract account**, a *C-address*, instead of a classic ed25519 account (a *G-address*). The account's authorization logic lives in a Soroban contract rather than in a fixed signature scheme.
 
 Unlike Pollar's custodial login (social / email -> platform-custodied G-address), a smart wallet is a **non-custodial, passkey-controlled** account: the user signs with their device credential, and Pollar sponsors the on-chain deploy and fees.

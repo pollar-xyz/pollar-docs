@@ -80,7 +80,7 @@ An app whose wallet custody is set to let each user choose (a mode the dashboard
 ### Who cannot get one
 
 - **Never** mode: `createWallet()` fails with **403 `SDK_WALLET_PROVISIONING_DISABLED`**.
-- Users who signed in with a passkey hold a smart wallet: **409 `SDK_WALLET_PROVISIONING_UNSUPPORTED`**.
+- Users who hold a retired smart wallet: **409 `SDK_WALLET_PROVISIONING_UNSUPPORTED`**. A passkey login gets wallets like any other.
 - Users who signed in with their own wallet, in an app whose wallets Pollar custodies (not co-signed or self-custody): **409 `SDK_WALLET_PROVISIONING_UNSUPPORTED`**. Pollar holds no key beside a wallet the user brought.
 
 ---

@@ -4,6 +4,7 @@
   "pages": [
     "upgrade-to-0-12",
     "deferred-flow-guide",
+    "passkey-sign-in",
     "passkeys-guide",
     "payments-ui",
     "swaps-guide",
