@@ -6,6 +6,8 @@ React Native bindings for Pollar: a context provider, a hook, pre-built modals a
 
 **Version:** `0.12.0`. It requires `@pollar/core@^0.12.0` and talks to SDK API v3.
 
+**Next:** 0.12.1 is a release candidate, `0.12.1-rc.46`, on npm under the `next` tag; the stable release comes soon. What this page marks as 0.12.1 needs it.
+
 ```bash
 npm install @pollar/react-native @pollar/core
 ```
@@ -96,7 +98,7 @@ const visibilityProvider = await createAppStateVisibilityProvider();
 
 ### 5. Passkeys
 
-Signing in, confirming signatures and recovering a wallet with a passkey need the native prompt. Install [`react-native-passkey`](https://github.com/f-23/react-native-passkey) and spread the adapter into the client config:
+Since 0.12.1. Signing in, confirming signatures and recovering a wallet with a passkey need the native prompt. Install [`react-native-passkey`](https://github.com/f-23/react-native-passkey) and spread the adapter into the client config:
 
 ```ts
 import { createNativePasskeys } from '@pollar/core/adapters/react-native-passkey';

@@ -8,6 +8,8 @@ The client is multichain: a session carries one wallet per chain the app enables
 
 **Version:** `0.12.0`. It talks to SDK API v3. The 0.11.x release line is documented at [@pollar/core 0.11](https://docs.pollar.xyz/docs/v0.11/pollar-core).
 
+**Next:** 0.12.1 is a release candidate, `0.12.1-rc.46`, on npm under the `next` tag; the stable release comes soon. What this page marks as 0.12.1 needs it.
+
 `@pollar/core`, `@pollar/react` and `@pollar/react-native` must run matching versions: the 0.12.0 UI packages require `@pollar/core@^0.12.0`.
 
 ```bash
@@ -975,6 +977,8 @@ Manage the authenticated user's active sessions (devices).
 ---
 
 ## Passkeys
+
+Since 0.12.1.
 
 - `pollar.loginWithPasskey()` / `pollar.signUpWithPasskey()`: sign in, or create an account, with a passkey. They need a `passkey` ceremony in `PollarClientConfig` (`@pollar/react` installs the browser's; React Native uses `createNativePasskeys`).
 - `pollar.signInMethods`: `list()`, `addPasskey({ signs? })`, `addProvider(provider)`, `startEmail(email)`, `confirmEmail(code)`, `remove(id)`, `signWithPasskey(id)`, `signWithClick()`, `signWithClickByEmail(code)`.

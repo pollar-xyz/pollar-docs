@@ -106,4 +106,4 @@ Whether your users confirm a signature with a fingerprint, a face or the device'
 | **Required** | Every signature takes a passkey. A user without one creates it before their first signature. Users who bring their own wallet keep signing in it. |
 | **Off** | Everyone signs with a click, however they sign in. |
 
-A user who signs with a passkey is asked on every signature, whatever **Signature confirmation** says. They cannot sign from an app on an SDK older than 0.12.1. See [Sign in and sign with a passkey](https://docs.pollar.xyz/docs/guides/passkey-sign-in).
+A user who signs with a passkey is asked on every signature, whatever **Signature confirmation** says. They cannot sign from an app on an SDK older than 0.12.1, now a release candidate (`0.12.1-rc.46`), with the stable release coming soon. See [Sign in and sign with a passkey](https://docs.pollar.xyz/docs/guides/passkey-sign-in).

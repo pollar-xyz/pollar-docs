@@ -8,6 +8,8 @@ The modals are multichain: Send, Receive, Wallet balance, Enabled assets and Tra
 
 **Version:** `0.12.0`. It requires `@pollar/core@^0.12.0` and talks to SDK API v3. For 0.11.x, see the [0.11 reference](https://docs.pollar.xyz/docs/v0.11/pollar-react).
 
+**Next:** 0.12.1 is a release candidate, `0.12.1-rc.46`, on npm under the `next` tag; the stable release comes soon. What this page marks as 0.12.1 needs it.
+
 ```bash
 npm install @pollar/react @pollar/core
 ```

@@ -100,7 +100,7 @@ A user who signs in with a wallet they already hold (Freighter or Albedo on Stel
 - Each chain signs with the wallet the user holds there: the connected wallet (Phantom, Freighter) only on its own chain, Pollar's co-signing on every other one. A Phantom user approves a Stellar payment on their device, never in Phantom.
 - If the co-signed or self-custody wallet cannot be created, the login still completes on the user's own wallet, and the next login tries again.
 
-This needs `@pollar/core`, `@pollar/react` or `@pollar/react-native` **0.12.1 or later**. An earlier SDK lists the co-signed and self-custody wallets but hands every Stellar signature to the connected wallet, which cannot sign it when that wallet is on another chain.
+This needs `@pollar/core`, `@pollar/react` or `@pollar/react-native` **0.12.1 or later**, now a release candidate (`0.12.1-rc.46`, npm tag `next`). An earlier SDK lists the co-signed and self-custody wallets but hands every Stellar signature to the connected wallet, which cannot sign it when that wallet is on another chain.
 
 ---
 

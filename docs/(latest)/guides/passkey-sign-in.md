@@ -11,7 +11,13 @@ A **passkey** is a key the user's device keeps and unlocks with a fingerprint, a
 | **Sign** | The click that confirms a transaction |
 | **Recover** | The way back into a co-signed or self-custody wallet from a new device. See [Passkeys and wallet recovery](https://docs.pollar.xyz/docs/guides/passkeys-guide). |
 
-Requires `@pollar/core` / `@pollar/react` / `@pollar/react-native` **0.12.1** or later.
+> **Release candidate.** This needs SDK 0.12.1, which is not final yet: today it is **`0.12.1-rc.46`**, on npm under the `next` tag. The stable 0.12.1 comes soon. `latest` is still 0.12.0, which has no passkey sign-in or signing.
+
+```bash
+npm install @pollar/react@next @pollar/core@next
+# React Native
+npm install @pollar/react-native@next @pollar/core@next
+```
 
 ---
 
